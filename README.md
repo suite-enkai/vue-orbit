@@ -329,6 +329,17 @@ assets estáticos. `cloudflare.config.ts` define o nome `vue-orbit`, a conta,
 o domínio e a observabilidade. O roteador continua usando URLs com hash,
 como `/#/about`; arquivos e endpoints desconhecidos retornam 404.
 
+### Compartilhamento em redes sociais
+
+O `index.html` inclui descrição, URL canônica, Open Graph e cartão do X/Twitter
+com imagem grande. As tags ficam no HTML inicial para leitores de links que não
+executam JavaScript. A thumbnail está em `public/images/vue-orbit-social.jpg`
+(1200 × 630 px), criada com geração de imagem por IA e exportada em JPEG.
+As rotas com hash compartilham a mesma apresentação do projeto.
+Ao adaptar a base para outro domínio, atualize a URL canônica, `og:url` e as URLs
+absolutas da imagem no `index.html`, além dos textos e da própria thumbnail.
+Esses recursos ficam disponíveis no domínio público após o deploy.
+
 ```sh
 # Autenticar a CLI local para as próximas publicações
 vp exec cf auth login
