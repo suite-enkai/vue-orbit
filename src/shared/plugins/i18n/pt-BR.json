@@ -1,0 +1,858 @@
+{
+  "app": {
+    "title": "Vue Starter",
+    "tagline": "Suas ideias em órbita."
+  },
+  "global": {
+    "modoCorMenu": "Alternar tema",
+    "modoCorClaro": "Claro",
+    "modoCorEscuro": "Escuro",
+    "modoCorAuto": "Sistema",
+    "idiomaMenu": "Selecionar idioma",
+    "idiomaEnUS": "Inglês",
+    "idiomaPtBR": "Português",
+    "idiomaEsES": "Espanhol",
+    "fechar": "Fechar"
+  },
+  "erro": {
+    "desconhecido": "Ocorreu um erro desconhecido",
+    "aviso": "Atenção",
+    "erro": "Erro",
+    "sucesso": "Sucesso",
+    "informacao": "Informação",
+    "padrao": "Ocorreu um erro ao tentar obter a resposta do serviço",
+    "padraoMensagem": "Tente novamente, caso o erro persista contate o administrador do sistema.",
+    "padraoVoltar": "Voltar para a página inicial",
+    "403": "Acesso não autorizado",
+    "403Mensagem": "Em caso de dúvidas, entre em contato com o Administrador do Sistema.",
+    "403Voltar": "Voltar para a página inicial",
+    "404": "Página não encontrada",
+    "404Mensagem": "A página que você está tentando acessar não foi encontrada.",
+    "404Voltar": "Voltar para a página inicial",
+    "412": "Sem visibilidade",
+    "412Mensagem": "Em caso de dúvidas, entre em contato com o Administrador do Sistema.",
+    "412Voltar": "Voltar para a página inicial",
+    "500": "Erro interno do servidor",
+    "500Mensagem": "Ocorreu um erro interno no servidor. Tente novamente mais tarde.",
+    "500Voltar": "Voltar para a página inicial"
+  },
+  "login": {
+    "title": "Entrar",
+    "description": "Se você já é um membro, faça o acesso facilmente",
+    "noAccount": "Se você não tem uma conta, ",
+    "or": "ou",
+    "field": {
+      "email": "E-mail",
+      "password": "Senha"
+    },
+    "btn": {
+      "submit": "Entrar",
+      "google": "Entrar com Google",
+      "forgotPassword": "Esqueci minha senha",
+      "register": "registre-se"
+    }
+  },
+  "nav": {
+    "backToTop": "Voltar ao topo",
+    "scrollProgress": "Progresso da rolagem",
+    "home": "Início",
+    "demo": "Demo",
+    "about": "Sobre",
+    "skip": "Ir para o conteúdo",
+    "maintenance": "Manutenção",
+    "primary": "Navegação principal",
+    "packages": "Pacotes",
+    "agent": "Agente"
+  },
+  "home": {
+    "eyebrow": "Um ponto de partida para suas ideias",
+    "title": "Seu novo projeto começa por aqui.",
+    "description": "Um projeto base para criar aplicações Vue. Explore exemplos de rotas, componentes, consultas de API e testes; depois substitua a Demo pelas funcionalidades do seu produto.",
+    "heroDescription": "Um projeto base para criar aplicações Vue. Explore exemplos de {routes}, {components}, consultas de API e {tests}; depois substitua a Demo pelas funcionalidades do seu produto.",
+    "heroRoutes": "rotas",
+    "heroComponents": "componentes",
+    "heroTests": "testes",
+    "explore": "Explorar a demo",
+    "about": "Conhecer o projeto",
+    "architecture": "Arquitetura",
+    "architectureTitle": "Organizado para crescer com você",
+    "architectureDescription": "Cada área do produto vive em uma feature. Recursos usados em diferentes áreas ficam em shared.",
+    "featuresTitle": "Features independentes",
+    "featuresDescription": "Uma pasta por responsabilidade do produto",
+    "featuresBody": "Autenticação, produtos e faturamento podem ser features. A Demo mostra como reunir rotas, views, componentes e serviços.",
+    "sharedTitle": "Base compartilhada",
+    "sharedDescription": "Recursos comuns em um só lugar",
+    "sharedBody": "Componentes globais, layouts, composables e plugins ficam em src/shared. Os componentes shadcn-vue ficam em shared/ui.",
+    "stackTitle": "Ferramentas modernas",
+    "stackDescription": "Uma stack pronta para desenvolver",
+    "stackBody": "Vue, TypeScript, Vue Router, Pinia, Pinia Colada, Zod e Tailwind CSS, com testes unitários e de navegação.",
+    "startTitle": "Da demo à sua primeira feature",
+    "startDescription": "Explore o exemplo e siga o guia em src/features/README.md para criar uma funcionalidade do seu produto.",
+    "guide": "Começar pelo guia"
+  },
+  "demo": {
+    "definition": "Uma feature reúne uma capacidade do produto com um objetivo próprio. Pode ter uma ou várias telas e conter apenas as camadas de que precisa.",
+    "shared": "Um botão ou cliente HTTP reutilizável pertence a shared. Componha features por seus exports públicos em index.ts; evite importar seus arquivos internos.",
+    "create": {
+      "scope": "Defina o objetivo e crie src/features/NomeDaFeature. Comece com index.ts, router/ e views/.",
+      "route": "Exporte a função que recebe o Router e registra a rota. Importe a feature em src/features/index.ts.",
+      "layers": "Adicione components/, services/, schemas/, composables/ ou stores/ somente quando houver necessidade. Use Business como referência de API e Games como catálogo local.",
+      "quality": "Traduza os textos nos três idiomas, adicione mocks se houver API e teste os comportamentos antes de integrar."
+    },
+    "docs": "Guia completo, exemplos de código e instruções para remover esta demo: src/features/README.md.",
+    "tabsLabel": "Demonstrações disponíveis",
+    "noticeTitle": "Aplicações demonstrativas",
+    "noticeDescription": "Estas aplicações são exemplos do que você pode construir com o Vue Orbit. Explore diferentes interfaces e funcionalidades e use esta base como ponto de partida para criar seus próprios produtos."
+  },
+  "about": {
+    "title": "Sobre",
+    "description": "O Vue Orbit é um projeto aberto da Suite enkai, criado como contribuição à comunidade para acelerar a criação de projetos front-end de forma rápida e moderna. Uma base Vue com estrutura, interface e qualidade prontas para estudar, adaptar e evoluir.",
+    "author": "Criado por Eduardo R. Cunha, o projeto convida a comunidade a compartilhar ideias e contribuir com melhorias no código, nos exemplos e na documentação.",
+    "eyebrow": "Conheça a base",
+    "projectTitle": "Um ponto de partida que explica suas escolhas",
+    "projectDescription": "O Vue Orbit reúne uma aplicação funcional e exemplos de implementação. O objetivo é tornar claro onde colocar cada responsabilidade, como integrar uma funcionalidade e como verificar o resultado antes de evoluir o produto.",
+    "project": {
+      "architecture": {
+        "title": "Organização por funcionalidades",
+        "description": "Cada capacidade do produto vive em features/, com rotas, telas e regras próximas umas das outras. Recursos realmente compartilhados ficam em shared. A estrutura permite começar pequeno e adicionar camadas conforme a necessidade."
+      },
+      "example": {
+        "title": "Uma referência executável",
+        "description": "A Demo conecta rota, view, componentes, consulta HTTP, validação e mocks em um dashboard de RH. Ela demonstra filtros, gráficos, tabela com busca, detalhes de candidatos, onboarding e estados de carregamento e erro."
+      },
+      "quality": {
+        "title": "Qualidade desde o início",
+        "description": "TypeScript, Zod, testes unitários, testes de navegador e lint ajudam a verificar mudanças. Os textos da interface ficam no i18n, com mensagens em português, inglês e espanhol."
+      }
+    },
+    "designTitle": "Design system: uma linguagem visual comum",
+    "designDescription": "A paleta oferece os tons da identidade visual. Os tokens dão uma função a cada cor. Os modos claro e escuro mudam seus valores, e os componentes shadcn-vue usam essas mesmas referências para manter a interface consistente.",
+    "paletteTitle": "2. Tokens: escolha a função da cor",
+    "palette": {
+      "primary": "Primária",
+      "secondary": "Secundária",
+      "accent": "Destaque",
+      "background": "Fundo",
+      "card": "Cartão",
+      "muted": "Discreta"
+    },
+    "designPractice": "Para personalizar, edite a paleta e os tokens em src/assets/style.css. Ajuste as variantes em shared/ui quando precisar mudar um componente. Confira texto, fundo, borda e foco juntos nos dois temas; use também rótulos e ícones para comunicar estados.",
+    "aiTitle": "Preparado para colaboração com assistentes de IA",
+    "aiDescription": "As mesmas referências que orientam uma pessoa também dão contexto aos assistentes. O trabalho está em tornar regras, exemplos e verificações explícitos dentro do repositório, para reduzir decisões baseadas em suposições.",
+    "ai": {
+      "instructions": {
+        "title": "Instruções no AGENTS.md",
+        "description": "O arquivo reúne links das bibliotecas, orienta priorizar shadcn-vue, define onde colocar componentes globais e específicos e pede revisão de i18n e testes de componentes. Assim, o assistente encontra critérios concretos para implementar e revisar."
+      },
+      "context": {
+        "title": "Documentação perto do código",
+        "description": "O README principal apresenta a base; READMEs por pasta explicam responsabilidades. O guia de features traz exemplos de registro de rotas, critérios para usar shared e instruções para substituir a Demo. Isso oferece um caminho de leitura para localizar mudanças."
+      },
+      "feedback": {
+        "title": "Exemplos e verificações concretas",
+        "description": "A Demo mostra um fluxo completo com limites entre camadas. Contratos tipados, schemas Zod e testes tornam o comportamento esperado verificável, ajudando pessoas e assistentes a avaliar se uma alteração funciona e segue a estrutura."
+      }
+    },
+    "promptTitle": "Um exemplo de pedido com contexto",
+    "prompt": "Leia AGENTS.md e src/features/README.md. Crie a feature Products seguindo a Demo, com rota própria, textos nos três idiomas e testes dos estados da tela. Reutilize os componentes de shared/ui e explique como validar a alteração.",
+    "nextTitle": "Explore a implementação",
+    "nextDescription": "Use a Demo para acompanhar o fluxo completo e o guia em src/features/README.md para começar sua próxima funcionalidade.",
+    "demoLink": "Abrir a Demo",
+    "colorGuide": {
+      "scaleTitle": "1. Paleta: uma família de tons",
+      "scaleDescription": "O verde da marca tem uma escala de 50 a 950. Abaixo estão todas as 11 variações dessa família, usadas como matéria-prima para ações, detalhes e gráficos. Os valores em OKLCH descrevem luminosidade, intensidade da cor e matiz.",
+      "scaleNote": "Nesta implementação, a escala também muda com o tema: 50 é claro no modo claro e escuro no modo escuro; 950 faz o caminho inverso. O número não indica uma luminosidade fixa entre os modos.",
+      "tokensDescription": "Em vez de escolher um verde em cada tela, use o nome da função. O token define a superfície; seu par foreground define o texto e os ícones sobre ela. Cada amostra mostra as duas cores trabalhando juntas.",
+      "roles": {
+        "primary": "Ações principais e identidade da marca.",
+        "secondary": "Ações de apoio com menor ênfase visual.",
+        "accent": "Realce de interação, como itens de menu selecionados. Pode ser neutro, sem outra cor forte.",
+        "background": "Fundo da página e texto principal.",
+        "card": "Superfície dos cartões e seu conteúdo.",
+        "muted": "Superfícies sutis e textos auxiliares. Secundária e destaque também podem usar tons próximos."
+      },
+      "modesTitle": "3. Claro e escuro: mesmos tokens, outros valores",
+      "modesDescription": "O CSS define o modo claro em :root e substitui os valores em .dark. As classes do componente continuam iguais. Aqui, primary usa primary-600 no claro e primary-700 no escuro. O texto sobre a cor primária é branco no claro e escuro no modo escuro para manter o contraste.",
+      "modes": {
+        "light": "Mantém superfícies claras e texto escuro, independentemente do sistema.",
+        "dark": "Mantém superfícies escuras e texto claro. Cores e bordas são ajustadas para esse contexto.",
+        "auto": "Acompanha a preferência de aparência do sistema operacional e suas alterações."
+      },
+      "tryTheme": "Experimente: estes controles mudam o tema da aplicação e salvam sua preferência neste navegador.",
+      "previewTitle": "Uma interface, dois modos",
+      "previewDescription": "Este cartão usa card; este texto usa muted-foreground. Alterne o tema e observe a paleta, as superfícies e as variantes abaixo.",
+      "previewCaption": "Amostras visuais de Button, sem ações. As variantes definem aparência e estados como hover e foco; os tokens fornecem as cores.",
+      "variants": {
+        "default": "Principal",
+        "secondary": "Secundário",
+        "outline": "Contorno"
+      },
+      "shadcnTitle": "4. shadcn-vue: componentes que usam o tema",
+      "shadcnDescription": "Os componentes ficam em shared/ui e seu código pode ser adaptado. Button usa primary na variante padrão, secondary na secundária e bordas na outline. O Tailwind conecta os tokens às classes, como bg-primary e text-primary-foreground.",
+      "configDescription": "components.json registra o estilo reka-rhea e a base mist para a geração. As cores exibidas vêm do CSS e das classes locais: trocar apenas baseColor nesse arquivo não recolore os componentes existentes."
+    },
+    "enkaiLink": "Conheça a Suite enkai em enkai.cc"
+  },
+  "preferences": {
+    "languageTrigger": "Selecionar idioma: {language}",
+    "languageTitle": "Idioma",
+    "languageDescription": "Escolha o idioma da interface.",
+    "themeTrigger": "Selecionar aparência: {theme}",
+    "themeTitle": "Aparência",
+    "themeDescription": "Deixe a interface do seu jeito.",
+    "languages": {
+      "portuguese": "Português",
+      "english": "English",
+      "spanish": "Español",
+      "brazil": "Brasil",
+      "international": "Internacional"
+    },
+    "themes": {
+      "light": {
+        "label": "Claro",
+        "description": "Uma interface leve e iluminada."
+      },
+      "dark": {
+        "label": "Escuro",
+        "description": "Tons escuros para a interface."
+      },
+      "auto": {
+        "label": "Sistema",
+        "description": "Acompanha o tema do dispositivo."
+      }
+    }
+  },
+  "dashboard": {
+    "workspace": "PeopleOps / Recursos humanos",
+    "mock": "Dados de demonstração",
+    "title": "Visão geral de pessoas",
+    "description": "Seu time, suas oportunidades e os próximos passos. Tudo em um só lugar.",
+    "overview": "Visão geral",
+    "loading": "Carregando dashboard...",
+    "error": "Não foi possível carregar o dashboard",
+    "errorDescription": "Verifique sua conexão e tente novamente.",
+    "retry": "Tentar novamente",
+    "empty": "Nenhum dado disponível para o dashboard.",
+    "guide": "Como esta feature foi construída",
+    "filters": {
+      "department": "Filtrar por departamento",
+      "period": "Selecionar período",
+      "all": "Todos os departamentos",
+      "months": "Últimos {count} meses"
+    },
+    "departments": {
+      "engineering": "Tecnologia",
+      "sales": "Comercial",
+      "people": "Pessoas & Cultura",
+      "design": "Design"
+    },
+    "metrics": {
+      "title": "Indicadores de RH",
+      "employees": {
+        "label": "Colaboradores",
+        "hint": "Quadro atual da empresa"
+      },
+      "vacancies": {
+        "label": "Vagas abertas",
+        "hint": "Posições disponíveis nas vagas ativas"
+      },
+      "hires": {
+        "label": "Contratações",
+        "hint": "Total no período selecionado"
+      },
+      "retention": {
+        "label": "Retenção",
+        "hint": "Ponderada pelo tamanho das equipes"
+      }
+    },
+    "chart": {
+      "title": "Evolução das contratações",
+      "description": "Admissões e metas mensais · 2026",
+      "hires": "Contratações",
+      "target": "Meta",
+      "point": "{month}: {hires} contratações, meta de {target}"
+    },
+    "pipeline": {
+      "title": "Funil de recrutamento",
+      "description": "Da primeira candidatura à contratação",
+      "applications": "Candidaturas",
+      "screened": "Triagem realizada",
+      "interviews": "Entrevistas",
+      "offers": "Propostas enviadas",
+      "hires": "Contratações"
+    },
+    "candidates": {
+      "title": "Talentos em destaque",
+      "description": "Acompanhe uma amostra dos processos seletivos em andamento.",
+      "search": "Buscar nome ou cargo",
+      "filter": "Filtrar por etapa",
+      "allStages": "Todas as etapas",
+      "name": "Candidato",
+      "role": "Cargo",
+      "stage": "Etapa",
+      "score": "Compatibilidade",
+      "actions": "Ações",
+      "empty": "Nenhum candidato encontrado.",
+      "view": "Ver perfil",
+      "viewLabel": "Ver perfil de {name}",
+      "results": "{count} candidatos · Página {page} de {pages}",
+      "previous": "Página anterior",
+      "next": "Próxima página",
+      "mockProfile": "Perfil fictício para demonstrar a visualização de candidatos.",
+      "email": "E-mail",
+      "applied": "Candidatura",
+      "close": "Fechar perfil"
+    },
+    "stages": {
+      "screening": "Triagem",
+      "interview": "Entrevista",
+      "offer": "Proposta",
+      "hired": "Contratado"
+    },
+    "roles": {
+      "frontend": "Frontend Developer",
+      "backend": "Backend Developer",
+      "productDesigner": "Product Designer",
+      "accountExecutive": "Executivo de contas",
+      "peopleAnalyst": "Analista de RH",
+      "customerSuccess": "Customer Success"
+    },
+    "models": {
+      "remote": "Remoto",
+      "hybrid": "Híbrido"
+    },
+    "jobs": {
+      "title": "Oportunidades abertas",
+      "description": "As próximas pessoas que vão fazer parte do time.",
+      "empty": "Nenhuma vaga aberta neste departamento.",
+      "stats": "{openings} · {applicants}",
+      "positions": "{count} posição | {count} posições",
+      "applications": "{count} candidatura | {count} candidaturas"
+    },
+    "team": {
+      "title": "Nosso time",
+      "description": "Distribuição por departamento",
+      "total": "{count} colaboradores no recorte selecionado."
+    },
+    "agenda": {
+      "title": "Próximas entrevistas",
+      "description": "Agenda fictícia · Horário de Brasília",
+      "empty": "Nenhuma entrevista agendada neste departamento.",
+      "technical": "Entrevista técnica",
+      "culture": "Conversa de cultura",
+      "leadership": "Conversa com liderança",
+      "scheduled": "Agendada"
+    },
+    "onboarding": {
+      "title": "Boas-vindas ao time",
+      "description": "Pequenos passos para um ótimo começo.",
+      "empty": "Nenhuma integração em andamento neste departamento.",
+      "progress": "{count} de {total} etapas",
+      "progressLabel": "Integração de {name}",
+      "nextLabel": "Concluir próxima etapa de {name}",
+      "next": "Concluir etapa",
+      "complete": "Integração concluída",
+      "local": "As conclusões são simuladas e reiniciam ao sair da página."
+    },
+    "tasks": {
+      "documents": "Documentação",
+      "equipment": "Entrega de equipamento",
+      "welcome": "Encontro de boas-vindas",
+      "profile": "Configuração do perfil"
+    },
+    "export": {
+      "button": "Exportar relatório",
+      "metric": "Indicador",
+      "value": "Valor",
+      "success": "Relatório CSV gerado com os filtros selecionados."
+    }
+  },
+  "maintenance": {
+    "title": "Comandos e manutenção",
+    "description": "Um guia prático para desenvolver, validar e manter o Vue Orbit. Execute os comandos na raiz do repositório.",
+    "commandsTitle": "Comandos por tarefa",
+    "commandNote": "vp COMANDO executa uma ferramenta integrada do Vite+. vp run SCRIPT executa um script do package.json ou uma tarefa do vite.config.ts. Por isso, vp run build também verifica os tipos, enquanto vp build apenas compila.",
+    "groups": {
+      "development": "Desenvolvimento",
+      "validation": "Qualidade e testes",
+      "production": "Build e preview",
+      "diagnostics": "Diagnóstico"
+    },
+    "commands": {
+      "install": "Instale as dependências ao preparar o ambiente e depois de atualizar o código remoto.",
+      "dev": "Inicie o servidor local com atualização automática durante o desenvolvimento.",
+      "script": "Exemplo: execute um arquivo TypeScript ou JavaScript. Substitua o caminho por um script existente; scripts/example.ts não vem nesta base.",
+      "check": "Verifique formatação, lint e tipos conforme a configuração do projeto.",
+      "fix": "Aplique correções automáticas e revise o diff antes de integrar.",
+      "types": "Execute o script de checagem de tipos, incluindo componentes Vue, com vue-tsc.",
+      "unit": "Execute os testes unitários uma vez, sem permanecer em modo de observação.",
+      "coverage": "Meça a cobertura ao alterar comportamento testado. Requer um provedor de cobertura compatível instalado; preserve os limites configurados.",
+      "e2e": "Valide os fluxos no Chromium e WebKit. Instale antes os navegadores do Playwright; a configuração inicia o servidor e os testes simulam a API.",
+      "build": "Execute o script build: checagem de tipos e compilação de produção em paralelo.",
+      "preview": "Sirva o build gerado para revisão local. Os mocks MSW não iniciam em produção; a Demo precisa de uma API disponível.",
+      "help": "Consulte os comandos disponíveis. Use vp COMANDO --help para ver suas opções.",
+      "doctor": "Investigue problemas de ambiente, runtime ou gerenciador de pacotes.",
+      "toolchain": "Confira as versões e relações das ferramentas ativas; vp toolchain vite detalha o Vite.",
+      "why": "Descubra por que um pacote está instalado. Substitua vue pelo nome da dependência investigada."
+    },
+    "routineTitle": "Rotina para cada alteração",
+    "steps": {
+      "sync": {
+        "title": "1. Prepare o ambiente",
+        "description": "Leia AGENTS.md e o README da área, atualize sua branch e execute vp install. Confira package.json e vite.config.ts antes de escolher os comandos."
+      },
+      "implement": {
+        "title": "2. Implemente com contexto",
+        "description": "Mantenha código exclusivo dentro da feature. Reutilize shared/ui e atualize os textos em pt-BR.json, en-US.json e es-ES.json."
+      },
+      "verify": {
+        "title": "3. Valide o comportamento",
+        "description": "Execute vp check, vp test --run, vp run type-check e vp run build. Para fluxos de navegador, rode os E2E em Chromium e WebKit; revise estados vazios, erros, carregamento e sucesso quando aplicáveis."
+      },
+      "review": {
+        "title": "4. Revise antes de integrar",
+        "description": "Confira o diff, acessibilidade, teclado, temas e idiomas. Registre seletores em TAGS.md, verifique IDs únicos no DOM e documente falhas ou verificações não executadas."
+      }
+    },
+    "practicesTitle": "Como manter a base saudável",
+    "practices": {
+      "structure": {
+        "title": "Estrutura por responsabilidade",
+        "description": "Registre novas features em src/features/index.ts e mantenha suas rotas na própria pasta. Componentes globais ficam em shared/components; componentes exclusivos, em features/Products/components."
+      },
+      "interface": {
+        "title": "Interface e seletores",
+        "description": "Priorize shadcn-vue e os tokens do Tailwind. Use data-testid com prefixo vue-orbit-, IDs estáveis por item e instância, e getByTestId() nos testes. Atualize TAGS.md junto da mudança."
+      },
+      "contracts": {
+        "title": "Dados e contratos",
+        "description": "Use Pinia Colada para dados remotos e Zod para validar respostas. Mantenha mocks determinísticos em src/mocks; revise VITE_API_URL e VITE_MOCKS ao trocar de ambiente. Variáveis VITE_ são públicas no cliente."
+      },
+      "dependencies": {
+        "title": "Dependências e documentação",
+        "description": "Revise mudanças de versão e o lockfile ao atualizar pacotes. Execute as validações e atualize os READMEs afetados. Use vp env doctor para problemas de ambiente e vp why PACOTE para investigar dependências."
+      }
+    },
+    "references": "Referências no repositório: AGENTS.md define as regras; README.md apresenta o ambiente; src/features/README.md explica a organização; TAGS.md registra os seletores.",
+    "learning": {
+      "title": "Da primeira execução à sua primeira feature",
+      "description": "3. Com Bun e a CLI Vite+ disponíveis, abra um terminal na raiz do repositório, execute os comandos abaixo e acesse a URL exibida. A Demo usa dados fictícios para explorar a base sem configurar um backend.",
+      "setupNote": "Copie .env.example apenas na primeira configuração; preserve um .env já existente. VITE_MOCKS=true ativa o MSW em desenvolvimento. Variáveis VITE_ são públicas: nunca coloque segredos nelas.",
+      "source": "Referência na Demo:",
+      "next": "Para criar Products do zero, siga src/features/README.md: view, traduções, rotas, registro, API e testes. O README da raiz é o mapa de entrada. Os trechos abaixo são exemplos de padrões; cada caminho aponta para uma implementação completa ou equivalente.",
+      "examples": {
+        "schema": {
+          "title": "1. Defina o contrato dos dados",
+          "description": "Exemplo de um produto com Zod. O schema valida dados recebidos em tempo de execução; z.infer deriva o tipo TypeScript. Na Demo, dashboard.ts aplica o mesmo padrão ao contrato completo do painel."
+        },
+        "service": {
+          "title": "2. Busque e valide no serviço",
+          "description": "useFetch acrescenta VITE_API_URL ao endpoint. O serviço lança erros HTTP e valida a resposta antes de devolvê-la. json<unknown>() evita tratar um dado externo como confiável apenas por ter um tipo declarado."
+        },
+        "query": {
+          "title": "3. Mostre os estados na view",
+          "description": "Pinia Colada cuida do cache remoto: isPending indica a primeira carga, error permite mostrar uma falha e refetch tenta novamente. Mostre também lista vazia e sucesso. Inclua filtros ou IDs na chave quando mudarem a resposta da API."
+        },
+        "mock": {
+          "title": "4. Explore sem depender do backend",
+          "description": "Um handler MSW devolve o mesmo contrato esperado pelo serviço. Registre os handlers em src/mocks/handlers.ts. Estes mocks só iniciam em desenvolvimento; os E2E usam interceptação do Playwright e produção precisa de uma API real."
+        },
+        "motion": {
+          "title": "5. Anime com intenção",
+          "description": "Importe motion de motion-v e reutilize entrance e interaction de useAppMotion. A base configura MotionConfig em App.vue e desativa esses efeitos quando o usuário prefere movimento reduzido. Use entrance para conteúdos que chegam e interaction para cards ou chamadas; mantenha dados, foco e navegação disponíveis sem esperar animações."
+        }
+      }
+    },
+    "installation": {
+      "title": "Prepare o ambiente: Bun e CLI Vite+",
+      "description": "Comece pelo Bun, usado para gerenciar as dependências desta base. Depois instale a CLI global do Vite+, que disponibiliza o comando vp. Escolha apenas o comando do seu sistema em cada etapa; não é necessário estar na pasta do projeto.",
+      "reopen": "Após instalar, abra um novo terminal e confirme que o comando está disponível:",
+      "troubleshooting": "No Linux, o instalador do Bun precisa de unzip. Se bun ou vp não forem encontrados, reabra o terminal e confira o PATH conforme a documentação oficial. Quando vp estiver disponível, use vp env doctor para diagnosticar o ambiente. O Vite+ é uma CLI independente: esta ordem prepara a base, mas Bun não é um pré-requisito do instalador do Vite+.",
+      "steps": {
+        "bun": {
+          "title": "1. Instale o Bun",
+          "description": "Bun reúne runtime JavaScript e gerenciador de pacotes. Nesta base, ele instala as dependências e utiliza bun.lock para registrar as versões resolvidas."
+        },
+        "viteplus": {
+          "title": "2. Instale a CLI Vite+",
+          "description": "Vite+ unifica servidor de desenvolvimento, build, testes e checagens pelo comando vp. Instale a CLI global para usar esse comando no terminal; o projeto já declara seu pacote vite-plus local."
+        }
+      },
+      "documentation": "Ver documentação oficial"
+    }
+  },
+  "footer": {
+    "ctaTitle": "Sua próxima grande ideia começa aqui.",
+    "ctaDescription": "Da primeira linha de código ao próximo lançamento. Uma base Vue pronta para acompanhar o seu projeto.",
+    "ctaAction": "Começar meu projeto",
+    "description": "Uma base para transformar boas ideias em aplicações Vue. Estrutura clara, componentes reutilizáveis e espaço para ir além.",
+    "rights": "Feito para construir.",
+    "groups": {
+      "explore": "Explore",
+      "learn": "Aprenda",
+      "build": "Construa"
+    },
+    "links": {
+      "github": "GitHub",
+      "guide": "Guia da base",
+      "vue": "Documentação Vue",
+      "vite": "Toolchain Vite+",
+      "components": "Componentes de UI",
+      "state": "Estado com Pinia",
+      "queries": "Consultas com Colada"
+    }
+  },
+  "packages": {
+    "packageCount": "{count} pacotes",
+    "dependencyNote": "O grupo indica a função do pacote, não sua classificação no manifesto. As ferramentas de desenvolvimento apoiam compilação, testes e revisão; não representam funcionalidades prontas do produto.",
+    "groups": {
+      "application": "Interface e navegação",
+      "data": "Estado, dados e contratos",
+      "design": "Design system e estilos",
+      "build": "Desenvolvimento e build",
+      "validation": "Testes e simulação de API",
+      "quality": "Análise e formatação",
+      "types": "Tipos e configurações TypeScript"
+    },
+    "packages": {
+      "vue": "Base da interface: componentes .vue e Composition API. A versão está configurada como rc no projeto.",
+      "router": "Organiza navegação com hash, rotas por feature e carregamento das telas sob demanda.",
+      "i18n": "Centraliza mensagens em português, inglês e espanhol, incluindo rótulos acessíveis e títulos de página.",
+      "pinia": "Gerencia estado de cliente compartilhado. Está instalado na inicialização e inclui uma store de contador como exemplo.",
+      "colada": "Gerencia consultas e cache de dados remotos. Na Demo, useQuery coordena dados, carregamento, falhas e nova tentativa.",
+      "vueuse": "Oferece composables reutilizáveis. O cliente HTTP compartilhado usa createFetch para configurar URL base e tratamento de erros.",
+      "zod": "Valida dados em tempo de execução: variáveis de ambiente na inicialização e resposta da API no serviço da Demo.",
+      "tailwind": "Compõe layouts responsivos e estilos utilitários ligados aos tokens de cor, espaçamento e tema da base.",
+      "tailwindVite": "Integra o processamento do Tailwind ao pipeline de desenvolvimento e build do Vite.",
+      "shadcn": "Fornece a base dos componentes cujo código fica em shared/ui. components.json define estilo, aliases e destino das próximas adições.",
+      "reka": "Fornece primitivas para composição de componentes. O Button usa Primitive para renderizar um botão ou compor um link com as-child.",
+      "cva": "Define variantes tipadas dos componentes, como os tamanhos e estilos de Button em um único lugar.",
+      "clsx": "Monta listas condicionais de classes no helper cn, usado pelos componentes da interface.",
+      "tailwindMerge": "Resolve conflitos entre classes Tailwind no helper cn ao combinar estilos padrão e personalizações.",
+      "animate": "Disponibiliza utilitários de animação importados pelo CSS global para compor estados e transições da interface.",
+      "icons": "Contém os dados dos ícones gratuitos. O Spinner utiliza Loading03Icon desse conjunto.",
+      "iconsVue": "Renderiza os ícones Hugeicons como componentes Vue; é usado pelo indicador de carregamento compartilhado.",
+      "vitePlus": "Unifica desenvolvimento, build, testes, lint e formatação com os comandos vp, usando Vite, Vitest, Oxlint e Oxfmt na configuração do projeto.",
+      "vite": "Executa o servidor de desenvolvimento e gera o build. Configura o alias de src e remove o worker de mocks da saída de produção.",
+      "viteVue": "Permite que o Vite processe os Single File Components .vue usados nas telas e componentes.",
+      "devtools": "Integra ferramentas de inspeção Vue ao desenvolvimento local para ajudar a investigar componentes e estado.",
+      "runAll": "Coordena scripts: o build executa tipos e compilação em paralelo; o lint encadeia Oxlint e ESLint.",
+      "jiti": "Disponibiliza carregamento de módulos TypeScript no ambiente Node para ferramentas que precisam interpretar configurações.",
+      "vitest": "Executa os testes unitários próximos ao código, incluindo serviços, estados da Demo e componentes.",
+      "coverage": "Mede a cobertura dos testes com V8 pelo comando vp test --coverage.",
+      "testUtils": "Monta componentes Vue para verificar renderização, props, eventos e interação nos testes unitários.",
+      "jsdom": "Simula o DOM nos testes do Vitest, permitindo montar componentes sem abrir um navegador real.",
+      "playwright": "Valida fluxos no navegador: navegação, tema e Demo em Chromium, Firefox, WebKit e um perfil móvel.",
+      "msw": "Simula a API da Demo em desenvolvimento interceptando HTTP. Permite explorar o exemplo sem um backend.",
+      "eslint": "Analisa regras de qualidade em TypeScript, Vue e testes, conforme eslint.config.ts.",
+      "eslintVue": "Adiciona regras para templates e componentes Vue à configuração do ESLint.",
+      "vueParser": "Permite ao ESLint interpretar a estrutura dos arquivos .vue, incluindo template e script.",
+      "eslintTypescript": "Integra as regras e configurações TypeScript ao lint dos componentes e arquivos Vue.",
+      "eslintPlaywright": "Aplica boas práticas aos testes E2E, como expectativas e interações compatíveis com Playwright.",
+      "eslintVitest": "Aplica regras específicas aos testes unitários para manter mocks e expectativas consistentes.",
+      "oxlint": "Executa uma etapa rápida de análise estática antes do ESLint no comando de lint do projeto.",
+      "eslintOxlint": "Alinha o ESLint às regras do Oxlint configuradas no projeto, evitando verificações duplicadas.",
+      "oxfmt": "Formata o código de src no comando format para manter um estilo consistente.",
+      "eslintFormatting": "Desativa regras de estilo do ESLint que podem conflitar com a formatação. O formatador executado aqui é Oxfmt.",
+      "typescript": "Verifica contratos e tipos durante o desenvolvimento, incluindo props, serviços e configuração das ferramentas.",
+      "vueTsc": "Executa a checagem de tipos dos arquivos TypeScript e componentes .vue no comando type-check e no build.",
+      "vueTsconfig": "Fornece a configuração TypeScript base da aplicação Vue, estendida em tsconfig.app.json.",
+      "nodeTsconfig": "Fornece a base TypeScript das configurações executadas em Node, estendida em tsconfig.node.json.",
+      "nodeTypes": "Adiciona tipos das APIs Node usadas nas configurações, como caminhos, arquivos e variáveis de processo.",
+      "jsdomTypes": "Adiciona declarações de tipos do ambiente jsdom utilizado pelos testes unitários.",
+      "motion": "Anima entradas de páginas, o indicador da navegação, cards da Home e a chegada dos dados da Demo. useAppMotion centraliza movimentos curtos e respeita a preferência por movimento reduzido.",
+      "cloudflare": "Publica o build estático no Cloudflare Workers e configura o domínio vue-orbit.enkai.cc por cloudflare.config.ts."
+    },
+    "title": "Conheça os pacotes da base",
+    "description": "As dependências diretas de package.json estão agrupadas abaixo por responsabilidade. Cada descrição explica seu papel nesta base, incluindo as ferramentas de desenvolvimento e os pacotes que sustentam outras ferramentas."
+  },
+  "terminal": {
+    "copy": "Copiar",
+    "copying": "Copiando…",
+    "copied": "Copiado!",
+    "copyLabel": "Copiar conteúdo de {title}",
+    "success": "Copiado para a área de transferência.",
+    "error": "Não foi possível copiar. Tente novamente ou selecione e copie o texto manualmente."
+  },
+  "agent": {
+    "title": "Agente",
+    "eyebrow": "Instruções que acompanham o código",
+    "description": "Personalize como um agente trabalha no Vue Orbit com regras do projeto, critérios de implementação e skills reutilizáveis.",
+    "projectTitle": "Personalize as regras do projeto",
+    "projectDescription": "Edite os arquivos versionados para alinhar o agente ao seu produto. Estas são orientações de configuração; esta página não altera arquivos nem inicia um agente.",
+    "skillsTitle": "Skills de front-end",
+    "skillsDescription": "Oito skills para orientar implementação, estilos, temas, dependências, revisão, testes e preparação de releases no Vue Orbit.",
+    "skillsUsage": "Abra uma skill para ler, copiar ou baixar seu SKILL.md. Os arquivos em inglês são a fonte única do conteúdo exibido e ficam em .agents/skills. Use-os com um agente compatível com esse formato; adapte nome, descrição e instruções ao seu fluxo.",
+    "localFile": "Arquivo neste projeto",
+    "download": "Baixar {name}/SKILL.md",
+    "skills": {
+      "code-review": {
+        "title": "Revisão de código",
+        "description": "Revise comportamento, casos de borda, consistência, traduções e regressões com achados fundamentados."
+      },
+      "release-checklist": {
+        "title": "Preparação de release",
+        "description": "Verifique testes e prontidão da versão, adaptando o checklist ao Release Please do Vue Orbit."
+      },
+      "vue-packages": {
+        "title": "Pacotes Vue",
+        "description": "Escolha dependências compatíveis e integre bibliotecas pelo diretório de plugins, sem duplicar recursos."
+      },
+      "component-definition": {
+        "title": "Definição de componentes",
+        "description": "Defina nome, pasta e exports, respeitando shadcn-vue e os limites entre shared e features."
+      },
+      "color-mode": {
+        "title": "Temas claro e escuro",
+        "description": "Use tokens semânticos e valide contraste, foco e estados nos dois temas."
+      },
+      "tailwind-styling": {
+        "title": "Estilos com Tailwind",
+        "description": "Priorize utilitários, responsividade e variantes; restrinja CSS próprio a limitações demonstradas."
+      },
+      "component-unit-tests": {
+        "title": "Testes unitários de componentes",
+        "description": "Teste contratos públicos, eventos e estados locais com fronteiras externas determinísticas."
+      },
+      "screen-e2e-tests": {
+        "title": "Testes E2E de telas",
+        "description": "Valide jornadas compostas no navegador com planos Markdown e histórico de execução."
+      }
+    },
+    "project": {
+      "instructions": {
+        "title": "Instruções e skills",
+        "description": "Ajuste AGENTS.md e os SKILL.md para definir responsabilidades, critérios de conclusão e quando cada skill deve ser usada. Mantenha instruções próximas do código e evite regras contraditórias."
+      },
+      "components": {
+        "title": "Componentes e arquitetura",
+        "description": "Priorize shadcn-vue, mantenha componentes globais em shared/components e os específicos na feature. Personalize convenções sem renomear componentes existentes fora do escopo."
+      },
+      "appearance": {
+        "title": "Identidade e idiomas",
+        "description": "Personalize tokens, tipografia, temas e traduções. Revise os modos claro e escuro e mantenha a interface em português, inglês e espanhol."
+      },
+      "validation": {
+        "title": "Qualidade e seletores",
+        "description": "Ajuste regras de lint e validação conforme o produto. Preserve os limites de cobertura e o contrato de seletores vue-orbit-, únicos e registrados em TAGS.md."
+      }
+    }
+  },
+  "games": {
+    "tagline": "Seu próximo universo começa aqui.",
+    "search": "Encontre seu próximo jogo",
+    "cart": "Itens na seleção",
+    "hero": {
+      "championship": "Sua próxima vitória começa aqui.",
+      "nightcity": "Bem-vindo a Night City.",
+      "adventure": "Uma nova aventura te espera.",
+      "description": "Grandes jogos. Novas histórias. Descubra ofertas para a sua próxima aventura."
+    },
+    "explore": "Explorar jogos",
+    "banners": "Destaques",
+    "platforms": "Suas plataformas",
+    "viewAll": "Ver todos",
+    "hotDeals": "Ofertas imperdíveis",
+    "trending": "Em alta",
+    "results": "{count} jogos encontrados",
+    "empty": "Nenhum jogo encontrado com esses filtros.",
+    "clear": "Limpar filtros",
+    "budget": "Quanto você quer gastar?",
+    "upTo": "ATÉ",
+    "disclaimer": "Vitrine demonstrativa · preços fictícios · sem compras reais",
+    "details": "Explore este título no nosso catálogo de demonstração.",
+    "add": "Adicionar à seleção",
+    "added": "Adicionado à seleção",
+    "addedNotice": "Jogo adicionado nesta demonstração. Nenhuma compra foi realizada."
+  },
+  "cinema": {
+    "search": "Buscar um filme",
+    "demo": "Sua próxima sessão, em um só lugar",
+    "member": "Membro de demonstração",
+    "balance": "Saldo demonstrativo",
+    "navigation": "Navegação do cinema",
+    "home": "Início",
+    "favorites": "Favoritos",
+    "snacks": "Pipoca e companhia",
+    "myTicket": "Meu ingresso",
+    "sideNote": "Luzes baixas. Grandes histórias. Escolha seu próximo filme.",
+    "spotlight": "Uma experiência para viver",
+    "favoriteMovie": "Favoritar {title}",
+    "nowShowing": "Em cartaz",
+    "results": "{count} filmes | {count} filme | {count} filmes",
+    "empty": "Nenhum filme encontrado.",
+    "clear": "Ver todos os filmes",
+    "combos": {
+      "classic": "Pipoca + refrigerante",
+      "double": "Pipoca + chocolate"
+    },
+    "addCombo": "Adicionar {name}",
+    "add": "Adicionar",
+    "clearCombos": "Remover combos",
+    "session": "Escolha o horário",
+    "hall": "Sala",
+    "date": "21 de março",
+    "format": "2D · Dublado",
+    "screen": "Tela",
+    "seats": "Assentos",
+    "seatLabel": "Assento {seat}, {state}",
+    "available": "Disponível",
+    "occupied": "Ocupado",
+    "selected": "Selecionado",
+    "clearSeats": "Limpar assentos",
+    "noSeats": "Escolha seus lugares",
+    "book": "Reservar",
+    "reserved": "Reservado",
+    "success": "Reserva demonstrativa confirmada. Nenhum pagamento foi realizado.",
+    "disclaimer": "Demonstração com preços, saldo e sessões fictícios. A reserva é temporária e não gera ingressos reais.",
+    "genres": {
+      "fantasy": "Animação / Fantasia",
+      "action": "Ação / Aventura",
+      "horror": "Terror / Mistério",
+      "adventure": "Aventura / Fantasia",
+      "scifi": "Ficção científica"
+    }
+  },
+  "crm": {
+    "demo": "Demo",
+    "search": "Buscar contatos…",
+    "navigation": "Navegação do CRM",
+    "platform": "Plataforma",
+    "system": "Sistema",
+    "settings": "Configurações",
+    "whatsNew": "Novidades da demo",
+    "newsPipeline": "Pipelines de negócios",
+    "newsSync": "Contatos em um só lugar",
+    "allNews": "Ver novidades",
+    "help": "Central de ajuda",
+    "customize": "Personalizar painel",
+    "subtitle": "Seu negócio, em perspectiva.",
+    "period": "Período dos indicadores",
+    "periods": {
+      "month": "Últimos 30 dias",
+      "week": "Últimos 7 dias"
+    },
+    "metrics": {
+      "leads": "Leads",
+      "conversion": "Taxa de conversão",
+      "cycle": "Ciclo médio"
+    },
+    "lastWeek": "vs. semana anterior",
+    "lastMonth": "vs. mês anterior",
+    "days": "d",
+    "revenue": {
+      "title": "Receita ao longo do tempo"
+    },
+    "target": "Mostrar linha de referência",
+    "leadsTitle": "Gestão de leads",
+    "recentContacts": "Últimos contatos",
+    "results": "{count} contatos | {count} contato | {count} contatos",
+    "empty": "Nenhum contato encontrado.",
+    "clear": "Limpar busca",
+    "retention": {
+      "title": "Taxa de retenção",
+      "empty": "Selecione um segmento para comparar.",
+      "hint": "Evolução por segmento, de janeiro a junho. Clique nas legendas para comparar os grupos."
+    },
+    "segments": {
+      "enterprise": "Empresas",
+      "smb": "PMEs",
+      "startup": "Startups"
+    },
+    "views": {
+      "status": "Status",
+      "sources": "Origens",
+      "qualification": "Qualificação"
+    },
+    "groups": {
+      "open": "Em aberto",
+      "progress": "Em andamento",
+      "qualified": "Qualificados",
+      "lost": "Encerrados",
+      "organic": "Orgânico",
+      "referral": "Indicações",
+      "paid": "Mídia paga",
+      "events": "Eventos",
+      "hot": "Quentes",
+      "warm": "Mornos",
+      "cold": "Frios"
+    },
+    "nav": {
+      "overview": "Dashboard",
+      "contacts": "Contatos",
+      "deals": "Negócios",
+      "calendar": "Agenda",
+      "analytics": "Análises e relatórios",
+      "workflows": "Automações"
+    },
+    "panels": {
+      "contacts": "Contatos",
+      "deals": "Negócios em destaque",
+      "calendar": "Agenda demonstrativa",
+      "workflows": "Automações",
+      "settings": "Personalizar painel",
+      "help": "Central de ajuda",
+      "news": "Novidades da demo"
+    },
+    "panelDescription": "Explore os dados locais desta demonstração.",
+    "disclaimer": "Dados fictícios para demonstração. As preferências deste painel duram apenas enquanto a aba estiver aberta.",
+    "details": {
+      "calendar": {
+        "review": {
+          "title": "Revisão do pipeline",
+          "body": "21 mar · 10h00 · Equipe comercial"
+        },
+        "demo": {
+          "title": "Apresentação Aurora",
+          "body": "22 mar · 14h00 · Sala virtual"
+        },
+        "planning": {
+          "title": "Planejamento da equipe",
+          "body": "24 mar · 09h00 · Equipe de vendas"
+        }
+      },
+      "workflows": {
+        "welcome": {
+          "title": "Boas-vindas",
+          "body": "Ativo · mensagem após novo cadastro"
+        },
+        "followup": {
+          "title": "Acompanhamento",
+          "body": "Ativo · revisão de contatos sem retorno"
+        },
+        "renewal": {
+          "title": "Renovação",
+          "body": "Pausado · lembrete antes do próximo ciclo"
+        }
+      },
+      "help": {
+        "data": {
+          "title": "Como são gerados os dados?",
+          "body": "Todos os indicadores e contatos são fictícios e locais."
+        },
+        "filters": {
+          "title": "Como explorar os gráficos?",
+          "body": "Troque o período, selecione datas e alterne os segmentos."
+        },
+        "privacy": {
+          "title": "O que fica salvo?",
+          "body": "As mudanças reiniciam ao sair da aba Dashboard."
+        }
+      },
+      "news": {
+        "pipeline": {
+          "title": "Pipelines de negócios",
+          "body": "Grupos por status, origem e qualificação."
+        },
+        "sync": {
+          "title": "Contatos em um só lugar",
+          "body": "Busca rápida por nome e empresa."
+        },
+        "reports": {
+          "title": "Comparação por segmento",
+          "body": "Legendas interativas e valores acessíveis."
+        }
+      }
+    }
+  }
+}

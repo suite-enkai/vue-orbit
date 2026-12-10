@@ -1,0 +1,842 @@
+{
+  "app": {
+    "title": "Vue Starter",
+    "tagline": "Your ideas in orbit."
+  },
+  "global": {
+    "modoCorMenu": "Toggle theme",
+    "modoCorClaro": "Light",
+    "modoCorEscuro": "Dark",
+    "modoCorAuto": "System",
+    "idiomaMenu": "Select language",
+    "idiomaEnUS": "English",
+    "idiomaPtBR": "Portuguese",
+    "idiomaEsES": "Spanish",
+    "fechar": "Close"
+  },
+  "erro": {
+    "desconhecido": "An unknown error occurred",
+    "aviso": "Attention",
+    "erro": "Error",
+    "sucesso": "Success",
+    "informacao": "Information",
+    "padrao": "An error occurred while trying to get the service response",
+    "padraoMensagem": "Please try again, if the error persists contact the system administrator.",
+    "padraoVoltar": "Back to the home page",
+    "403": "Unauthorized access",
+    "403Mensagem": "If you have any questions, contact your System Administrator.",
+    "403Voltar": "Back to the home page",
+    "404": "Page not found",
+    "404Mensagem": "The page you are trying to access was not found.",
+    "404Voltar": "Back to the home page",
+    "412": "No visibility",
+    "412Mensagem": "If you have any questions, contact your System Administrator.",
+    "412Voltar": "Back to the home page",
+    "500": "Internal server error",
+    "500Mensagem": "An internal server error occurred. Please try again later.",
+    "500Voltar": "Back to the home page"
+  },
+  "nav": {
+    "backToTop": "Back to top",
+    "scrollProgress": "Scroll progress",
+    "home": "Home",
+    "demo": "Demo",
+    "about": "About",
+    "skip": "Skip to content",
+    "maintenance": "Maintenance",
+    "primary": "Main navigation",
+    "packages": "Packages",
+    "agent": "Agent"
+  },
+  "home": {
+    "eyebrow": "A starting point for your ideas",
+    "title": "Your next project starts here.",
+    "description": "A starter project for Vue applications. Explore examples of routes, components, API queries and tests, then replace the Demo with your product features.",
+    "heroDescription": "A starter project for Vue applications. Explore examples of {routes}, {components}, API queries and {tests}, then replace the Demo with your product features.",
+    "heroRoutes": "routes",
+    "heroComponents": "components",
+    "heroTests": "tests",
+    "explore": "Explore the demo",
+    "about": "About the project",
+    "architecture": "Architecture",
+    "architectureTitle": "Organized to grow with you",
+    "architectureDescription": "Each product area lives in a feature. Resources used across areas belong in shared.",
+    "featuresTitle": "Independent features",
+    "featuresDescription": "One folder per product responsibility",
+    "featuresBody": "Authentication, products and billing can be features. Demo shows how to group routes, views, components and services.",
+    "sharedTitle": "Shared foundation",
+    "sharedDescription": "Common resources in one place",
+    "sharedBody": "Global components, layouts, composables and plugins live in src/shared. The shadcn-vue components live in shared/ui.",
+    "stackTitle": "Modern tools",
+    "stackDescription": "A stack ready for development",
+    "stackBody": "Vue, TypeScript, Vue Router, Pinia, Pinia Colada, Zod and Tailwind CSS, with unit and navigation tests.",
+    "startTitle": "From the demo to your first feature",
+    "startDescription": "Explore the example and follow src/features/README.md to create a feature for your product.",
+    "guide": "Start with the guide"
+  },
+  "demo": {
+    "definition": "A feature groups a product capability with its own goal. It can have one or more screens and only needs the layers it uses.",
+    "shared": "Reusable buttons and HTTP clients belong in shared. Compose features through their public index.ts exports; avoid importing their internal files.",
+    "create": {
+      "scope": "Define the goal and create src/features/FeatureName. Start with index.ts, router/ and views/.",
+      "route": "Export a function that receives the Router and registers the route. Import the feature in src/features/index.ts.",
+      "layers": "Add components/, services/, schemas/, composables/ or stores/ only when needed. Use Business as an API reference and Games as a local catalog.",
+      "quality": "Translate text into all three languages, add mocks for APIs and test behavior before integrating."
+    },
+    "docs": "Full guide, code examples and instructions for removing this demo: src/features/README.md.",
+    "tabsLabel": "Available demos",
+    "noticeTitle": "Demo applications",
+    "noticeDescription": "These applications show what you can build with Vue Orbit. Explore different interfaces and features, and use this foundation as a starting point to create your own products."
+  },
+  "about": {
+    "title": "About",
+    "description": "Vue Orbit is an open-source project from Suite enkai, created as a contribution to the community to help build modern front-end projects quickly. A Vue foundation with structure, UI and quality practices ready to study, adapt and extend.",
+    "author": "Created by Eduardo R. Cunha, the project invites the community to share ideas and contribute improvements to the code, examples and documentation.",
+    "eyebrow": "Explore the foundation",
+    "projectTitle": "A starting point that explains its choices",
+    "projectDescription": "Vue Orbit brings together a working application and implementation examples. It aims to clarify where each responsibility belongs, how to integrate a feature and how to verify the result before growing the product.",
+    "project": {
+      "architecture": {
+        "title": "Organized by feature",
+        "description": "Each product capability lives in features/, keeping routes, screens and rules together. Truly shared resources belong in shared. Start small and add layers as needed."
+      },
+      "example": {
+        "title": "An executable reference",
+        "description": "Demo connects routes, views, components, HTTP queries, validation and mocks in an HR dashboard. It demonstrates filters, charts, a searchable table, candidate details, onboarding, loading and error states."
+      },
+      "quality": {
+        "title": "Quality from the start",
+        "description": "TypeScript, Zod, unit tests, browser tests and lint help verify changes. UI text lives in i18n, with messages in Portuguese, English and Spanish."
+      }
+    },
+    "designTitle": "Design system: a common visual language",
+    "designDescription": "The palette provides the brand’s color shades. Tokens give each color a purpose. Light and dark modes change their values, and shadcn-vue components use those same references to keep the interface consistent.",
+    "paletteTitle": "2. Tokens: choose the color’s purpose",
+    "palette": {
+      "primary": "Primary",
+      "secondary": "Secondary",
+      "accent": "Accent",
+      "background": "Background",
+      "card": "Card",
+      "muted": "Muted"
+    },
+    "designPractice": "To customize, edit the palette and tokens in src/assets/style.css. Adjust variants in shared/ui when you need to change a component. Check text, background, borders and focus together in both themes; also use labels and icons to communicate states.",
+    "aiTitle": "Prepared for collaboration with AI assistants",
+    "aiDescription": "The references that guide people also give assistants context. The work lies in making rules, examples and checks explicit in the repository, reducing decisions based on assumptions.",
+    "ai": {
+      "instructions": {
+        "title": "Instructions in AGENTS.md",
+        "description": "The file links to libraries, prioritizes shadcn-vue, defines locations for global and feature components, and requires i18n review and component tests. Assistants can find concrete implementation and review criteria."
+      },
+      "context": {
+        "title": "Documentation alongside code",
+        "description": "The main README introduces the starter; folder READMEs explain responsibilities. The feature guide includes route registration examples, criteria for shared code and instructions for replacing Demo. This provides a reading path for locating changes."
+      },
+      "feedback": {
+        "title": "Concrete examples and checks",
+        "description": "Demo shows a complete flow with boundaries between layers. Typed contracts, Zod schemas and tests make expected behavior verifiable, helping people and assistants assess whether changes work and follow the structure."
+      }
+    },
+    "promptTitle": "An example request with context",
+    "prompt": "Read AGENTS.md and src/features/README.md. Create a Products feature following Demo, with its own route, text in all three languages and tests for screen states. Reuse shared/ui components and explain how to validate the change.",
+    "nextTitle": "Explore the implementation",
+    "nextDescription": "Use Demo to follow the complete flow and src/features/README.md to start your next feature.",
+    "demoLink": "Open Demo",
+    "colorGuide": {
+      "scaleTitle": "1. Palette: a family of shades",
+      "scaleDescription": "The brand green has a scale from 50 to 950. Below are all 11 shades in this family, used as building blocks for actions, details and charts. OKLCH values describe lightness, color intensity and hue.",
+      "scaleNote": "In this implementation, the scale also changes with the theme: 50 is light in light mode and dark in dark mode; 950 does the reverse. Numbers do not indicate a fixed lightness across modes.",
+      "tokensDescription": "Instead of picking a green on each screen, use the name of its purpose. The token defines the surface; its foreground pair defines the text and icons on it. Each sample shows the two colors working together.",
+      "roles": {
+        "primary": "Main actions and brand identity.",
+        "secondary": "Supporting actions with lower visual emphasis.",
+        "accent": "Interaction highlights, such as selected menu items. It can be neutral, without another bold color.",
+        "background": "Page background and main text.",
+        "card": "Card surfaces and their content.",
+        "muted": "Subtle surfaces and supporting text. Secondary and accent can also use similar shades."
+      },
+      "modesTitle": "3. Light and dark: same tokens, different values",
+      "modesDescription": "CSS defines light mode in :root and overrides the values in .dark. Component classes stay the same. Here, primary uses primary-600 in light mode and primary-700 in dark mode. Text on the primary color is white in light mode and dark in dark mode to maintain contrast.",
+      "modes": {
+        "light": "Keeps light surfaces and dark text, regardless of the system setting.",
+        "dark": "Keeps dark surfaces and light text. Colors and borders are adjusted for this context.",
+        "auto": "Follows the operating system’s appearance preference and any changes to it."
+      },
+      "tryTheme": "Try it: these controls change the application theme and save your preference in this browser.",
+      "previewTitle": "One interface, two modes",
+      "previewDescription": "This card uses card; this text uses muted-foreground. Switch the theme and watch the palette, surfaces and variants below.",
+      "previewCaption": "Visual Button samples with no actions. Variants define appearance and states such as hover and focus; tokens supply the colors.",
+      "variants": {
+        "default": "Primary",
+        "secondary": "Secondary",
+        "outline": "Outline"
+      },
+      "shadcnTitle": "4. shadcn-vue: components that use the theme",
+      "shadcnDescription": "Components live in shared/ui and their code can be adapted. Button uses primary for the default variant, secondary for the secondary variant and borders for outline. Tailwind connects tokens to classes such as bg-primary and text-primary-foreground.",
+      "configDescription": "components.json records the reka-rhea style and mist base for generation. Displayed colors come from CSS and local classes: changing only baseColor in this file does not recolor existing components."
+    },
+    "enkaiLink": "Explore Suite enkai at enkai.cc"
+  },
+  "preferences": {
+    "languageTrigger": "Select language: {language}",
+    "languageTitle": "Language",
+    "languageDescription": "Choose your interface language.",
+    "themeTrigger": "Select appearance: {theme}",
+    "themeTitle": "Appearance",
+    "themeDescription": "Make the interface feel like yours.",
+    "languages": {
+      "portuguese": "Português",
+      "english": "English",
+      "spanish": "Español",
+      "brazil": "Brazil",
+      "international": "International"
+    },
+    "themes": {
+      "light": {
+        "label": "Light",
+        "description": "A bright and airy interface."
+      },
+      "dark": {
+        "label": "Dark",
+        "description": "Dark tones for the interface."
+      },
+      "auto": {
+        "label": "System",
+        "description": "Follows your device theme."
+      }
+    }
+  },
+  "dashboard": {
+    "workspace": "PeopleOps / Human resources",
+    "mock": "Demo data",
+    "title": "People overview",
+    "description": "Your team, opportunities and next steps. All in one place.",
+    "overview": "Overview",
+    "loading": "Loading dashboard...",
+    "error": "Unable to load the dashboard",
+    "errorDescription": "Check your connection and try again.",
+    "retry": "Try again",
+    "empty": "No dashboard data available.",
+    "guide": "How this feature was built",
+    "filters": {
+      "department": "Filter by department",
+      "period": "Select period",
+      "all": "All departments",
+      "months": "Last {count} months"
+    },
+    "departments": {
+      "engineering": "Engineering",
+      "sales": "Sales",
+      "people": "People & Culture",
+      "design": "Design"
+    },
+    "metrics": {
+      "title": "HR metrics",
+      "employees": {
+        "label": "Employees",
+        "hint": "Current company headcount"
+      },
+      "vacancies": {
+        "label": "Open positions",
+        "hint": "Available positions in active job listings"
+      },
+      "hires": {
+        "label": "New hires",
+        "hint": "Total for the selected period"
+      },
+      "retention": {
+        "label": "Retention",
+        "hint": "Weighted by team size"
+      }
+    },
+    "chart": {
+      "title": "Hiring trends",
+      "description": "Monthly hires and targets · 2026",
+      "hires": "Hires",
+      "target": "Target",
+      "point": "{month}: {hires} hires, target of {target}"
+    },
+    "pipeline": {
+      "title": "Recruitment funnel",
+      "description": "From first application to new hire",
+      "applications": "Applications",
+      "screened": "Screened",
+      "interviews": "Interviews",
+      "offers": "Offers sent",
+      "hires": "Hires"
+    },
+    "candidates": {
+      "title": "Talent spotlight",
+      "description": "Follow a sample of the recruiting processes.",
+      "search": "Search name or role",
+      "filter": "Filter by stage",
+      "allStages": "All stages",
+      "name": "Candidate",
+      "role": "Role",
+      "stage": "Stage",
+      "score": "Match score",
+      "actions": "Actions",
+      "empty": "No candidates found.",
+      "view": "View profile",
+      "viewLabel": "View profile for {name}",
+      "results": "{count} candidates · Page {page} of {pages}",
+      "previous": "Previous page",
+      "next": "Next page",
+      "mockProfile": "A fictional profile demonstrating candidate details.",
+      "email": "Email",
+      "applied": "Applied",
+      "close": "Close profile"
+    },
+    "stages": {
+      "screening": "Screening",
+      "interview": "Interview",
+      "offer": "Offer",
+      "hired": "Hired"
+    },
+    "roles": {
+      "frontend": "Frontend Developer",
+      "backend": "Backend Developer",
+      "productDesigner": "Product Designer",
+      "accountExecutive": "Account Executive",
+      "peopleAnalyst": "HR Analyst",
+      "customerSuccess": "Customer Success"
+    },
+    "models": {
+      "remote": "Remote",
+      "hybrid": "Hybrid"
+    },
+    "jobs": {
+      "title": "Open opportunities",
+      "description": "The next people to join your team.",
+      "empty": "No open positions in this department.",
+      "stats": "{openings} · {applicants}",
+      "positions": "{count} position | {count} positions",
+      "applications": "{count} application | {count} applications"
+    },
+    "team": {
+      "title": "Our team",
+      "description": "Headcount by department",
+      "total": "{count} employees in the selected scope."
+    },
+    "agenda": {
+      "title": "Upcoming interviews",
+      "description": "Fictional schedule · Brasília time",
+      "empty": "No interviews scheduled in this department.",
+      "technical": "Technical interview",
+      "culture": "Culture conversation",
+      "leadership": "Leadership conversation",
+      "scheduled": "Scheduled"
+    },
+    "onboarding": {
+      "title": "Welcome to the team",
+      "description": "Small steps for a great beginning.",
+      "empty": "No onboarding in progress in this department.",
+      "progress": "{count} of {total} steps",
+      "progressLabel": "Onboarding for {name}",
+      "nextLabel": "Complete next step for {name}",
+      "next": "Complete step",
+      "complete": "Onboarding complete",
+      "local": "Completions are simulated and reset when you leave the page."
+    },
+    "tasks": {
+      "documents": "Documentation",
+      "equipment": "Equipment delivery",
+      "welcome": "Welcome meeting",
+      "profile": "Profile setup"
+    },
+    "export": {
+      "button": "Export report",
+      "metric": "Metric",
+      "value": "Value",
+      "success": "CSV report generated with the selected filters."
+    }
+  },
+  "maintenance": {
+    "title": "Commands and maintenance",
+    "description": "A practical guide to developing, validating and maintaining Vue Orbit. Run commands from the repository root.",
+    "commandsTitle": "Commands by task",
+    "commandNote": "vp COMMAND runs a built-in Vite+ tool. vp run SCRIPT runs a package.json script or a vite.config.ts task. Therefore, vp run build also checks types, while vp build only compiles.",
+    "groups": {
+      "development": "Development",
+      "validation": "Quality and tests",
+      "production": "Build and preview",
+      "diagnostics": "Diagnostics"
+    },
+    "commands": {
+      "install": "Install dependencies when setting up the environment and after updating remote code.",
+      "dev": "Start the local development server with automatic updates.",
+      "script": "Example: run a TypeScript or JavaScript file. Replace the path with an existing script; scripts/example.ts is not included in this starter.",
+      "check": "Check formatting, lint and types according to the project configuration.",
+      "fix": "Apply automatic fixes and review the diff before integrating.",
+      "types": "Run the type-check script, including Vue components, with vue-tsc.",
+      "unit": "Run unit tests once without staying in watch mode.",
+      "coverage": "Measure coverage when changing tested behavior. Requires a compatible coverage provider to be installed; preserve configured thresholds.",
+      "e2e": "Validate browser flows in Chromium and WebKit. Install Playwright browsers first; the configuration starts the server and tests mock the API.",
+      "build": "Run the build script: type checking and production compilation in parallel.",
+      "preview": "Serve the generated build for local review. MSW mocks do not start in production; the Demo requires an available API.",
+      "help": "List available commands. Use vp COMMAND --help for options.",
+      "doctor": "Investigate environment, runtime or package manager problems.",
+      "toolchain": "Inspect active tool versions and relationships; vp toolchain vite details Vite.",
+      "why": "Find out why a package is installed. Replace vue with the dependency being investigated."
+    },
+    "routineTitle": "A routine for every change",
+    "steps": {
+      "sync": {
+        "title": "1. Prepare the environment",
+        "description": "Read AGENTS.md and the relevant README, update your branch and run vp install. Check package.json and vite.config.ts before choosing commands."
+      },
+      "implement": {
+        "title": "2. Implement with context",
+        "description": "Keep feature-specific code within its feature. Reuse shared/ui and update text in pt-BR.json, en-US.json and es-ES.json."
+      },
+      "verify": {
+        "title": "3. Validate behavior",
+        "description": "Run vp check, vp test --run, vp run type-check and vp run build. For browser flows, run E2E tests in Chromium and WebKit; review empty, error, loading and success states where applicable."
+      },
+      "review": {
+        "title": "4. Review before integrating",
+        "description": "Review the diff, accessibility, keyboard, themes and languages. Register selectors in TAGS.md, verify unique IDs in the DOM and document failures or checks that were not run."
+      }
+    },
+    "practicesTitle": "Keeping the codebase healthy",
+    "practices": {
+      "structure": {
+        "title": "Structure by responsibility",
+        "description": "Register new features in src/features/index.ts and keep routes in their feature folder. Global components belong in shared/components; feature components in features/Products/components."
+      },
+      "interface": {
+        "title": "Interface and selectors",
+        "description": "Prioritize shadcn-vue and Tailwind tokens. Use data-testid with the vue-orbit- prefix, stable IDs per item and instance, and getByTestId() in tests. Update TAGS.md with the change."
+      },
+      "contracts": {
+        "title": "Data and contracts",
+        "description": "Use Pinia Colada for remote data and Zod to validate responses. Keep deterministic mocks in src/mocks; review VITE_API_URL and VITE_MOCKS when switching environments. VITE_ variables are public in the client."
+      },
+      "dependencies": {
+        "title": "Dependencies and documentation",
+        "description": "Review version changes and the lockfile when updating packages. Run validations and update affected READMEs. Use vp env doctor for environment problems and vp why PACKAGE to investigate dependencies."
+      }
+    },
+    "references": "Repository references: AGENTS.md defines rules; README.md introduces the environment; src/features/README.md explains organization; TAGS.md registers selectors.",
+    "learning": {
+      "title": "From the first run to your first feature",
+      "description": "3. With Bun and the Vite+ CLI available, open a terminal at the repository root, run the commands below and open the displayed URL. The Demo uses fictional data so you can explore without setting up a backend.",
+      "setupNote": "Copy .env.example only during initial setup; preserve an existing .env. VITE_MOCKS=true enables MSW in development. VITE_ variables are public: never put secrets in them.",
+      "source": "Demo reference:",
+      "next": "To build Products from scratch, follow src/features/README.md: view, translations, routes, registration, API and tests. The root README is your entry point. These snippets illustrate patterns; each path points to a complete or equivalent implementation.",
+      "examples": {
+        "schema": {
+          "title": "1. Define the data contract",
+          "description": "A product example using Zod. The schema validates received data at runtime; z.infer derives the TypeScript type. In the Demo, dashboard.ts applies the same pattern to the complete dashboard contract."
+        },
+        "service": {
+          "title": "2. Fetch and validate in the service",
+          "description": "useFetch prefixes the endpoint with VITE_API_URL. The service throws HTTP errors and validates the response before returning it. json<unknown>() avoids trusting external data just because a type was declared."
+        },
+        "query": {
+          "title": "3. Render states in the view",
+          "description": "Pinia Colada manages the remote cache: isPending tracks the first load, error lets you display a failure and refetch retries. Also render empty and success states. Include filters or IDs in the key when they change the API response."
+        },
+        "mock": {
+          "title": "4. Explore without a backend",
+          "description": "An MSW handler returns the contract expected by the service. Register handlers in src/mocks/handlers.ts. These mocks only start in development; E2E tests use Playwright interception and production needs a real API."
+        },
+        "motion": {
+          "title": "5. Animate with purpose",
+          "description": "Import motion from motion-v and reuse entrance and interaction from useAppMotion. App.vue sets MotionConfig globally and these effects are disabled for reduced motion. Use entrance for incoming content and interaction for cards or calls to action; keep data, focus and navigation available without waiting for animations."
+        }
+      }
+    },
+    "installation": {
+      "title": "Prepare your environment: Bun and the Vite+ CLI",
+      "description": "Start with Bun, which manages this starter’s dependencies. Then install the global Vite+ CLI to make the vp command available. Run only the command for your operating system at each step; you do not need to be in the project folder.",
+      "reopen": "After installation, open a new terminal and check that the command is available:",
+      "troubleshooting": "On Linux, the Bun installer requires unzip. If bun or vp cannot be found, reopen your terminal and check PATH using the official documentation. Once vp is available, run vp env doctor to diagnose the environment. Vite+ is a standalone CLI: this sequence prepares the starter, but Bun is not a prerequisite for its installer.",
+      "steps": {
+        "bun": {
+          "title": "1. Install Bun",
+          "description": "Bun combines a JavaScript runtime and a package manager. This starter uses it to install dependencies and records resolved versions in bun.lock."
+        },
+        "viteplus": {
+          "title": "2. Install the Vite+ CLI",
+          "description": "Vite+ brings development, build, tests and checks together through vp. Install the global CLI to use this terminal command; the project already declares its local vite-plus package."
+        }
+      },
+      "documentation": "Read the official documentation"
+    }
+  },
+  "footer": {
+    "ctaTitle": "Your next big idea starts here.",
+    "ctaDescription": "From the first line of code to your next launch. A Vue foundation ready to grow with your project.",
+    "ctaAction": "Start my project",
+    "description": "A foundation for turning good ideas into Vue applications. Clear structure, reusable components and room to go further.",
+    "rights": "Made for building.",
+    "groups": {
+      "explore": "Explore",
+      "learn": "Learn",
+      "build": "Build"
+    },
+    "links": {
+      "github": "GitHub",
+      "guide": "Starter guide",
+      "vue": "Vue documentation",
+      "vite": "Vite+ toolchain",
+      "components": "UI components",
+      "state": "State with Pinia",
+      "queries": "Queries with Colada"
+    }
+  },
+  "packages": {
+    "packageCount": "{count} packages",
+    "dependencyNote": "Groups describe purpose, not the manifest classification. Development tools support building, testing and review; they do not represent ready-made product features.",
+    "groups": {
+      "application": "UI and navigation",
+      "data": "State, data and contracts",
+      "design": "Design system and styles",
+      "build": "Development and build",
+      "validation": "Tests and API simulation",
+      "quality": "Analysis and formatting",
+      "types": "Types and TypeScript configuration"
+    },
+    "packages": {
+      "vue": "UI foundation: .vue components and the Composition API. This project configures the rc version.",
+      "router": "Organizes hash navigation, feature routes and lazy loading of screens.",
+      "i18n": "Centralizes Portuguese, English and Spanish messages, including accessible labels and page titles.",
+      "pinia": "Manages shared client state. Installed at startup, with a counter store as an example.",
+      "colada": "Manages queries and remote data caching. In Demo, useQuery coordinates data, loading, failures and retries.",
+      "vueuse": "Provides reusable composables. The shared HTTP client uses createFetch to configure the base URL and error handling.",
+      "zod": "Validates data at runtime: environment variables at startup and API responses in the Demo service.",
+      "tailwind": "Composes responsive layouts and utility styles connected to the starter’s color, spacing and theme tokens.",
+      "tailwindVite": "Integrates Tailwind processing into the Vite development and build pipeline.",
+      "shadcn": "Provides the foundation for components whose source lives in shared/ui. components.json defines style, aliases and destinations for additions.",
+      "reka": "Provides component composition primitives. Button uses Primitive to render a button or compose a link with as-child.",
+      "cva": "Defines typed component variants, such as Button sizes and styles, in one place.",
+      "clsx": "Builds conditional class lists in the cn helper used by UI components.",
+      "tailwindMerge": "Resolves Tailwind class conflicts in the cn helper when combining defaults and custom styles.",
+      "animate": "Provides animation utilities imported by the global CSS for composing UI states and transitions.",
+      "icons": "Contains the free icon definitions. Spinner uses Loading03Icon from this set.",
+      "iconsVue": "Renders Hugeicons as Vue components; used by the shared loading indicator.",
+      "vitePlus": "Unifies development, builds, tests, linting and formatting through vp commands, using Vite, Vitest, Oxlint and Oxfmt in the project configuration.",
+      "vite": "Runs the development server and creates production builds. Configures the src alias and removes the mock worker from production output.",
+      "viteVue": "Enables Vite to process the .vue Single File Components used for screens and UI components.",
+      "devtools": "Integrates Vue inspection tools into local development to help investigate components and state.",
+      "runAll": "Coordinates scripts: build runs type checking and bundling in parallel; lint runs Oxlint and ESLint in sequence.",
+      "jiti": "Provides TypeScript module loading in Node for tools that need to interpret configuration files.",
+      "vitest": "Runs unit tests alongside the code, including services, Demo states and components.",
+      "coverage": "Measures test coverage with V8 using vp test --coverage.",
+      "testUtils": "Mounts Vue components to verify rendering, props, events and interactions in unit tests.",
+      "jsdom": "Simulates the DOM in Vitest tests so components can be mounted without launching a real browser.",
+      "playwright": "Validates browser flows: navigation, themes and Demo in Chromium, Firefox, WebKit and a mobile profile.",
+      "msw": "Simulates the Demo API during development by intercepting HTTP, so the example can run without a backend.",
+      "eslint": "Analyzes quality rules for TypeScript, Vue and tests according to eslint.config.ts.",
+      "eslintVue": "Adds Vue template and component rules to ESLint configuration.",
+      "vueParser": "Enables ESLint to parse .vue file structure, including template and script.",
+      "eslintTypescript": "Integrates TypeScript rules and configuration into linting for Vue components and files.",
+      "eslintPlaywright": "Applies best practices to E2E tests, including Playwright-compatible assertions and interactions.",
+      "eslintVitest": "Applies unit-test-specific rules to keep mocks and assertions consistent.",
+      "oxlint": "Runs a fast static analysis stage before ESLint in the project’s lint command.",
+      "eslintOxlint": "Aligns ESLint with the project’s configured Oxlint rules to avoid duplicate checks.",
+      "oxfmt": "Formats src code with the format command to maintain a consistent style.",
+      "eslintFormatting": "Disables ESLint style rules that can conflict with formatting. The formatter run here is Oxfmt.",
+      "typescript": "Checks contracts and types during development, including props, services and tool configuration.",
+      "vueTsc": "Type-checks TypeScript files and .vue components in the type-check and build commands.",
+      "vueTsconfig": "Provides the Vue application’s base TypeScript configuration, extended in tsconfig.app.json.",
+      "nodeTsconfig": "Provides the TypeScript baseline for configuration running in Node, extended in tsconfig.node.json.",
+      "nodeTypes": "Adds types for Node APIs used in configuration, such as paths, files and process variables.",
+      "jsdomTypes": "Adds type declarations for the jsdom environment used by unit tests.",
+      "motion": "Animates page entrances, the navigation indicator, Home cards and incoming Demo data. useAppMotion centralizes brief transitions and respects reduced motion preferences.",
+      "cloudflare": "Deploys the static build to Cloudflare Workers and configures vue-orbit.enkai.cc through cloudflare.config.ts."
+    },
+    "title": "Explore the packages in this starter",
+    "description": "Direct dependencies from package.json are grouped below by responsibility. Each description explains its role in this starter, including development tools and packages supporting other tools."
+  },
+  "terminal": {
+    "copy": "Copy",
+    "copying": "Copying…",
+    "copied": "Copied!",
+    "copyLabel": "Copy contents of {title}",
+    "success": "Copied to clipboard.",
+    "error": "Could not copy. Try again or select and copy the text manually."
+  },
+  "agent": {
+    "title": "Agent",
+    "eyebrow": "Instructions alongside the code",
+    "description": "Customize how an agent works in Vue Orbit with project rules, implementation criteria and reusable skills.",
+    "projectTitle": "Customize project rules",
+    "projectDescription": "Edit versioned files to align the agent with your product. This is configuration guidance; this page does not edit files or start an agent.",
+    "skillsTitle": "Front-end skills",
+    "skillsDescription": "Eight skills to guide implementation, styling, themes, dependencies, reviews, tests and release preparation in Vue Orbit.",
+    "skillsUsage": "Expand a skill to read, copy or download its SKILL.md. The English files are the single source for the displayed instructions and live in .agents/skills. Use them with an agent that supports this format; adapt names, descriptions and instructions to your workflow.",
+    "localFile": "File in this project",
+    "download": "Download {name}/SKILL.md",
+    "skills": {
+      "code-review": {
+        "title": "Code review",
+        "description": "Review behavior, edge cases, consistency, translations and regressions with evidence-based findings."
+      },
+      "release-checklist": {
+        "title": "Release preparation",
+        "description": "Check tests and release readiness, adapting the checklist to Vue Orbit’s Release Please workflow."
+      },
+      "vue-packages": {
+        "title": "Vue packages",
+        "description": "Choose compatible dependencies and integrate libraries through the plugins directory without duplicating capabilities."
+      },
+      "component-definition": {
+        "title": "Component definition",
+        "description": "Choose names, folders and exports while respecting shadcn-vue and shared versus feature boundaries."
+      },
+      "color-mode": {
+        "title": "Light and dark themes",
+        "description": "Use semantic tokens and verify contrast, focus and states in both themes."
+      },
+      "tailwind-styling": {
+        "title": "Tailwind styling",
+        "description": "Prioritize utilities, responsive layouts and variants; limit custom CSS to demonstrated gaps."
+      },
+      "component-unit-tests": {
+        "title": "Component unit tests",
+        "description": "Test public contracts, events and local states with deterministic external boundaries."
+      },
+      "screen-e2e-tests": {
+        "title": "Screen E2E tests",
+        "description": "Validate composed browser journeys with Markdown plans and execution history."
+      }
+    },
+    "project": {
+      "instructions": {
+        "title": "Instructions and skills",
+        "description": "Edit AGENTS.md and SKILL.md files to define responsibilities, completion criteria and when each skill applies. Keep guidance close to the code and avoid conflicting rules."
+      },
+      "components": {
+        "title": "Components and architecture",
+        "description": "Prioritize shadcn-vue, keep global components in shared/components and feature-specific components in their feature. Customize conventions without renaming unrelated existing components."
+      },
+      "appearance": {
+        "title": "Identity and languages",
+        "description": "Customize tokens, typography, themes and translations. Review light and dark modes and maintain Portuguese, English and Spanish UI text."
+      },
+      "validation": {
+        "title": "Quality and selectors",
+        "description": "Adapt lint and validation rules to the product. Preserve coverage thresholds and the contract for unique vue-orbit- selectors registered in TAGS.md."
+      }
+    }
+  },
+  "games": {
+    "tagline": "Your next universe starts here.",
+    "search": "Find your next game",
+    "cart": "Selected items",
+    "hero": {
+      "championship": "Your next victory starts here.",
+      "nightcity": "Welcome to Night City.",
+      "adventure": "A new adventure awaits.",
+      "description": "Great games. New stories. Discover deals for your next adventure."
+    },
+    "explore": "Explore games",
+    "banners": "Featured games",
+    "platforms": "Your platforms",
+    "viewAll": "View all",
+    "hotDeals": "Hot deals",
+    "trending": "Trending",
+    "results": "{count} games found",
+    "empty": "No games match these filters.",
+    "clear": "Clear filters",
+    "budget": "Pick a spending tier",
+    "upTo": "UP TO",
+    "disclaimer": "Demo storefront · fictional prices · no real purchases",
+    "details": "Explore this title in our demo catalog.",
+    "add": "Add to selection",
+    "added": "Added to selection",
+    "addedNotice": "Game added in this demo. No purchase was made."
+  },
+  "cinema": {
+    "search": "Search for a movie",
+    "demo": "Your next screening, all in one place",
+    "member": "Demo member",
+    "balance": "Demo balance",
+    "navigation": "Cinema navigation",
+    "home": "Home",
+    "favorites": "Favorites",
+    "snacks": "Food and drinks",
+    "myTicket": "My ticket",
+    "sideNote": "Lights down. Great stories. Pick your next movie.",
+    "spotlight": "An experience to remember",
+    "favoriteMovie": "Favorite {title}",
+    "nowShowing": "Now showing",
+    "results": "{count} movies | {count} movie | {count} movies",
+    "empty": "No movies found.",
+    "clear": "View all movies",
+    "combos": {
+      "classic": "Popcorn + soda",
+      "double": "Popcorn + chocolate"
+    },
+    "addCombo": "Add {name}",
+    "add": "Add",
+    "clearCombos": "Remove combos",
+    "session": "Choose a showtime",
+    "hall": "Hall",
+    "date": "March 21",
+    "format": "2D · Dubbed",
+    "screen": "Screen",
+    "seats": "Seats",
+    "seatLabel": "Seat {seat}, {state}",
+    "available": "Available",
+    "occupied": "Occupied",
+    "selected": "Selected",
+    "clearSeats": "Clear seats",
+    "noSeats": "Choose your seats",
+    "book": "Reserve",
+    "reserved": "Reserved",
+    "success": "Demo reservation confirmed. No payment was made.",
+    "disclaimer": "Demo with fictional prices, balance and sessions. Reservations are temporary and do not issue real tickets.",
+    "genres": {
+      "fantasy": "Animation / Fantasy",
+      "action": "Action / Adventure",
+      "horror": "Horror / Mystery",
+      "adventure": "Adventure / Fantasy",
+      "scifi": "Science fiction"
+    }
+  },
+  "crm": {
+    "demo": "Demo",
+    "search": "Search contacts…",
+    "navigation": "CRM navigation",
+    "platform": "Platform",
+    "system": "System",
+    "settings": "Settings",
+    "whatsNew": "What’s new in the demo",
+    "newsPipeline": "Deal pipelines",
+    "newsSync": "Contacts in one place",
+    "allNews": "View updates",
+    "help": "Help center",
+    "customize": "Customize dashboard",
+    "subtitle": "Your business, in perspective.",
+    "period": "Metrics period",
+    "periods": {
+      "month": "Last 30 days",
+      "week": "Last 7 days"
+    },
+    "metrics": {
+      "leads": "Leads",
+      "conversion": "Conversion rate",
+      "cycle": "Average cycle"
+    },
+    "lastWeek": "vs. last week",
+    "lastMonth": "vs. last month",
+    "days": "d",
+    "revenue": {
+      "title": "Revenue over time"
+    },
+    "target": "Show reference line",
+    "leadsTitle": "Leads management",
+    "recentContacts": "Recent contacts",
+    "results": "{count} contacts | {count} contact | {count} contacts",
+    "empty": "No contacts found.",
+    "clear": "Clear search",
+    "retention": {
+      "title": "Retention rate",
+      "empty": "Select a segment to compare.",
+      "hint": "Segment trends from January to June. Click the legends to compare groups."
+    },
+    "segments": {
+      "enterprise": "Enterprises",
+      "smb": "SMEs",
+      "startup": "Startups"
+    },
+    "views": {
+      "status": "Status",
+      "sources": "Sources",
+      "qualification": "Qualification"
+    },
+    "groups": {
+      "open": "Open",
+      "progress": "In progress",
+      "qualified": "Qualified",
+      "lost": "Closed",
+      "organic": "Organic",
+      "referral": "Referral",
+      "paid": "Paid media",
+      "events": "Events",
+      "hot": "Hot",
+      "warm": "Warm",
+      "cold": "Cold"
+    },
+    "nav": {
+      "overview": "Dashboard",
+      "contacts": "Contacts",
+      "deals": "Deals",
+      "calendar": "Calendar",
+      "analytics": "Analytics & reports",
+      "workflows": "Workflows"
+    },
+    "panels": {
+      "contacts": "Contacts",
+      "deals": "Featured deals",
+      "calendar": "Demo calendar",
+      "workflows": "Workflows",
+      "settings": "Customize dashboard",
+      "help": "Help center",
+      "news": "Demo updates"
+    },
+    "panelDescription": "Explore the local data in this demo.",
+    "disclaimer": "Fictional demo data. Dashboard preferences last only while this tab is open.",
+    "details": {
+      "calendar": {
+        "review": {
+          "title": "Pipeline review",
+          "body": "Mar 21 · 10:00 · Sales team"
+        },
+        "demo": {
+          "title": "Aurora presentation",
+          "body": "Mar 22 · 14:00 · Virtual room"
+        },
+        "planning": {
+          "title": "Team planning",
+          "body": "Mar 24 · 09:00 · Sales team"
+        }
+      },
+      "workflows": {
+        "welcome": {
+          "title": "Welcome",
+          "body": "Active · message after a new signup"
+        },
+        "followup": {
+          "title": "Follow-up",
+          "body": "Active · review contacts awaiting a response"
+        },
+        "renewal": {
+          "title": "Renewal",
+          "body": "Paused · reminder before the next cycle"
+        }
+      },
+      "help": {
+        "data": {
+          "title": "Where does the data come from?",
+          "body": "All metrics and contacts are fictional and local."
+        },
+        "filters": {
+          "title": "How do I explore the charts?",
+          "body": "Change the period, select dates and toggle segments."
+        },
+        "privacy": {
+          "title": "What is saved?",
+          "body": "Changes reset when you leave the Dashboard tab."
+        }
+      },
+      "news": {
+        "pipeline": {
+          "title": "Deal pipelines",
+          "body": "Groups by status, source and qualification."
+        },
+        "sync": {
+          "title": "Contacts in one place",
+          "body": "Quick search by name and company."
+        },
+        "reports": {
+          "title": "Compare segments",
+          "body": "Interactive legends and accessible values."
+        }
+      }
+    }
+  }
+}

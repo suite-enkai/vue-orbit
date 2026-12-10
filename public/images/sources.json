@@ -1,0 +1,62 @@
+[
+  {
+    "path": "/images/games/1091500.jpg",
+    "source": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1091500/header.jpg"
+  },
+  {
+    "path": "/images/games/1145350.jpg",
+    "source": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1145350/header.jpg"
+  },
+  {
+    "path": "/images/games/1167450.jpg",
+    "source": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1167450/header.jpg"
+  },
+  {
+    "path": "/images/games/2338770.jpg",
+    "source": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2338770/header.jpg"
+  },
+  {
+    "path": "/images/games/2496180.jpg",
+    "source": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2496180/header.jpg"
+  },
+  {
+    "path": "/images/games/2622380.jpg",
+    "source": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2622380/header.jpg"
+  },
+  {
+    "path": "/images/games/3228590.jpg",
+    "source": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3228590/header.jpg"
+  },
+  {
+    "path": "/images/games/629730.jpg",
+    "source": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/629730/header.jpg"
+  },
+  {
+    "path": "/images/games/788100.jpg",
+    "source": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/788100/header.jpg"
+  },
+  {
+    "path": "/images/games/885970.jpg",
+    "source": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/885970/header.jpg"
+  },
+  {
+    "path": "/images/cinema/mavka.jpg",
+    "source": "https://image.tmdb.org/t/p/w780/eeJjd9JU2Mdj9d7nWRFLWlrcExi.jpg"
+  },
+  {
+    "path": "/images/cinema/shazam.jpg",
+    "source": "https://image.tmdb.org/t/p/w780/A3ZbZsmsvNGdprRi2lKgGEeVLEH.jpg"
+  },
+  {
+    "path": "/images/cinema/scream.jpg",
+    "source": "https://image.tmdb.org/t/p/w780/wDWwtvkRRlgTiUr6TyLSMX8FCuZ.jpg"
+  },
+  {
+    "path": "/images/cinema/avatar.jpg",
+    "source": "https://image.tmdb.org/t/p/w780/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg"
+  },
+  {
+    "path": "/images/cinema/interstellar.jpg",
+    "source": "https://image.tmdb.org/t/p/w780/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg"
+  }
+]

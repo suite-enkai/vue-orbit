@@ -1,0 +1,6 @@
+/api/demo/dashboard
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=300
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

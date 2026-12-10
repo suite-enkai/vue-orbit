@@ -1,0 +1,14 @@
+#!/usr/bin/env sh
+set -eu
+
+vp staged
+
+branch=$(git symbolic-ref --quiet --short HEAD) || exit 0
+[ "$branch" = "main" ] || exit 0
+
+# Não herde o contexto Git deste commit ao executar verificações e testes.
+for variable in $(git rev-parse --local-env-vars); do
+  unset "$variable"
+done
+
+exec vp run check:main-commit

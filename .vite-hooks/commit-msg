@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+set -eu
+
+exec vpx ./tools/validate-commit-msg.mjs "$1"
