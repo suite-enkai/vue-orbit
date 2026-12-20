@@ -107,9 +107,10 @@ describe('AppPreferences', () => {
       global: { plugins: [i18n] },
     })
     cleanup = () => wrapper.unmount()
-    expect(getByTestId('vue-orbit-preferences-embedded-root', wrapper.element).classes()).toContain(
-      'border-none',
-    )
+    expect(
+      getByTestId('vue-orbit-preferences-embedded-language-trigger', wrapper.element).element
+        .tagName,
+    ).toBe('BUTTON')
     expect(
       getByTestId('vue-orbit-preferences-embedded-language-trigger', wrapper.element).text(),
     ).toBe('PT')

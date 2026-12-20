@@ -6,6 +6,7 @@ import { useI18n } from 'vue-i18n'
 
 import { AppPreferences } from '@/shared/components/AppPreferences'
 import { AppMenubar } from '@/shared/components/AppMenubar'
+import { Button } from '@/shared/ui/button'
 import { Spinner } from '@/shared/ui/spinner'
 import { AppFooter } from '@/shared/components/AppFooter'
 import { TheScrollToTop } from '@/shared/components/TheScrollToTop'
@@ -38,7 +39,7 @@ watch([() => route.fullPath, locale], updateTitle, { immediate: true })
       href="#main-content"
       tabindex="-1"
       @click.prevent="skipToContent"
-      class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:bg-white dark:focus:bg-zinc-800 focus:px-3 focus:py-2 focus:rounded"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:bg-background focus:text-foreground focus:px-3 focus:py-2 focus:rounded"
     >
       {{ t('nav.skip') }}
     </a>
@@ -48,25 +49,23 @@ watch([() => route.fullPath, locale], updateTitle, { immediate: true })
       <header class="sticky top-0 z-40 pt-4 pb-2">
         <div
           data-testid="vue-orbit-navigation-bar"
-          class="mx-auto grid w-full max-w-6xl grid-cols-[1fr_auto] items-center gap-x-3 gap-y-3 rounded-[1.75rem] border border-zinc-200/80 bg-zinc-100/95 p-2 shadow-[0_8px_28px_#00000008,inset_0_1px_0_#ffffff] backdrop-blur-xl lg:grid-cols-[1fr_auto_1fr] lg:gap-x-5 lg:rounded-full dark:border-white/10 dark:bg-[#111113]/95 dark:shadow-[0_8px_28px_#00000040,inset_0_1px_0_#ffffff0a]"
+          class="mx-auto grid w-full max-w-6xl grid-cols-[1fr_auto] items-center gap-3 rounded-2xl border bg-background p-2 shadow-sm lg:grid-cols-[1fr_auto_1fr]"
         >
-          <RouterLink
-            data-testid="vue-orbit-navigation-brand"
-            to="/"
-            class="inline-flex h-11 w-fit items-center gap-2.5 rounded-full px-2.5 text-sm font-semibold tracking-tight transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:px-4"
-          >
-            <img src="@/assets/logo.svg" alt="" class="size-7 dark:invert" />
-            Vue Orbit
-          </RouterLink>
+          <Button as-child variant="ghost" size="lg" class="w-fit">
+            <RouterLink data-testid="vue-orbit-navigation-brand" to="/">
+              <img src="@/assets/logo.svg" alt="" class="size-7 dark:invert" />
+              Vue Orbit
+            </RouterLink>
+          </Button>
 
           <AppMenubar
             embedded
-            class="col-span-2 row-start-2 w-full justify-self-center border-t border-zinc-200/70 pt-2 sm:w-auto sm:border-0 sm:pt-0 lg:col-span-1 lg:col-start-2 lg:row-start-1 dark:border-white/10"
+            class="col-span-2 row-start-2 w-full justify-self-center border-t pt-2 sm:w-auto sm:border-0 sm:pt-0 lg:col-span-1 lg:col-start-2 lg:row-start-1"
           />
           <AppPreferences
             embedded
             test-scope="header"
-            class="col-start-2 row-start-1 justify-self-end lg:col-start-3 lg:border-l lg:border-zinc-200 lg:pl-3 dark:lg:border-white/10"
+            class="col-start-2 row-start-1 justify-self-end lg:col-start-3 lg:border-l lg:pl-3"
           />
         </div>
       </header>

@@ -24,6 +24,7 @@ test('Cinema: reserva local, teclado, assentos ocupados e isolamento da sessão'
   await expect(page.getByTestId('vue-orbit-cinema-page')).toBeVisible()
   await expect(page.getByTestId('vue-orbit-games-page')).toHaveCount(0)
   await expect(page.getByTestId('vue-orbit-cinema-total')).toContainText(/R\$\s*52,00/)
+  await expect(page.getByTestId('vue-orbit-cinema-session')).toHaveRole('combobox')
   await expect(page.getByTestId(/^vue-orbit-cinema-seat-[abc][1-8]$/)).toHaveCount(24)
   await expect(page.getByTestId('vue-orbit-cinema-seat-a2')).toBeDisabled()
   await page.getByTestId('vue-orbit-cinema-seat-b7').press('Space')
@@ -34,7 +35,10 @@ test('Cinema: reserva local, teclado, assentos ocupados e isolamento da sessão'
   await page.getByTestId('vue-orbit-cinema-seat-a1').press('Enter')
   await page.getByTestId('vue-orbit-cinema-snack-add-classic').click()
   await expect(page.getByTestId('vue-orbit-cinema-total')).toContainText(/R\$\s*74,00/)
-  await page.getByTestId('vue-orbit-cinema-session').selectOption('evening')
+  await page.getByTestId('vue-orbit-cinema-session').click()
+  await expect(page.getByTestId('vue-orbit-cinema-session-menu')).toHaveRole('listbox')
+  await audit(page)
+  await page.getByTestId('vue-orbit-cinema-session-option-evening').click()
   await expect(page.getByTestId('vue-orbit-cinema-book')).toBeDisabled()
   await expect(page.getByTestId('vue-orbit-cinema-selected-seats')).toHaveText(
     'Escolha seus lugares',
@@ -117,6 +121,13 @@ test('Cinema: desktop escuro, celular claro e movimento reduzido', async ({ page
   expect(await page.locator('html').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(
     320,
   )
+  for (const action of ['home', 'favorites', 'snacks-link', 'ticket-link']) {
+    expect(
+      await page
+        .getByTestId(`vue-orbit-cinema-${action}`)
+        .evaluate((element) => element.scrollWidth <= element.clientWidth),
+    ).toBe(true)
+  }
   await page.getByTestId('vue-orbit-cinema-seat-a1').click()
   await expect(page.getByTestId('vue-orbit-cinema-selected-seats')).toContainText('A1')
   await audit(page)

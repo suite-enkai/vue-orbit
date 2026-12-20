@@ -46,19 +46,18 @@ const themeIcon = computed(() => themeIcons[theme.value])
   <div
     :data-testid="`vue-orbit-preferences-${testScope}-root`"
     class="flex items-center gap-1"
-    :class="embedded ? 'rounded-full border-none' : 'rounded-2xl border bg-background/70 p-1'"
+    :class="embedded ? '' : 'rounded-2xl border bg-background p-1'"
   >
     <DropdownMenu>
       <DropdownMenuTrigger as-child>
         <Button
           variant="ghost"
           size="sm"
-          class="gap-2 rounded-full px-2.5"
           :data-testid="`vue-orbit-preferences-${testScope}-language-trigger`"
           :aria-label="t('preferences.languageTrigger', { language: t(currentLanguage.label) })"
         >
           <HugeiconsIcon :icon="LanguageCircleIcon" class="size-4" aria-hidden="true" />
-          <span class="text-xs font-medium tracking-wide">{{ currentLanguage.short }}</span>
+          <span class="font-medium">{{ currentLanguage.short }}</span>
           <HugeiconsIcon
             :icon="ArrowDown01Icon"
             class="size-3 text-muted-foreground"
@@ -68,12 +67,12 @@ const themeIcon = computed(() => themeIcons[theme.value])
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="end"
-        class="w-64 p-1.5"
+        class="w-64"
         :side-offset="8"
         :data-testid="`vue-orbit-preferences-${testScope}-language-menu`"
         :aria-label="t('global.idiomaMenu')"
       >
-        <DropdownMenuLabel class="px-2.5 py-2">
+        <DropdownMenuLabel>
           <span class="block text-sm font-semibold text-foreground">{{
             t('preferences.languageTitle')
           }}</span>
@@ -92,7 +91,7 @@ const themeIcon = computed(() => themeIcons[theme.value])
             :aria-label="t(option.label)"
           >
             <span
-              class="flex size-8 shrink-0 items-center justify-center rounded-lg border bg-background text-[10px] font-semibold text-muted-foreground"
+              class="flex size-8 shrink-0 items-center justify-center rounded-lg border bg-background text-xs font-semibold text-muted-foreground"
               aria-hidden="true"
               >{{ option.short }}</span
             >
@@ -112,14 +111,13 @@ const themeIcon = computed(() => themeIcons[theme.value])
         <Button
           variant="ghost"
           size="sm"
-          class="gap-2 rounded-full px-2.5"
           :data-testid="`vue-orbit-preferences-${testScope}-theme-trigger`"
           :aria-label="
             t('preferences.themeTrigger', { theme: t(`preferences.themes.${theme}.label`) })
           "
         >
           <HugeiconsIcon :icon="themeIcon" class="size-4" aria-hidden="true" />
-          <span class="hidden text-xs sm:inline">{{ t(`preferences.themes.${theme}.label`) }}</span>
+          <span class="hidden sm:inline">{{ t(`preferences.themes.${theme}.label`) }}</span>
           <HugeiconsIcon
             :icon="ArrowDown01Icon"
             class="size-3 text-muted-foreground"
@@ -129,12 +127,12 @@ const themeIcon = computed(() => themeIcons[theme.value])
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="end"
-        class="w-64 p-1.5"
+        class="w-64"
         :side-offset="8"
         :data-testid="`vue-orbit-preferences-${testScope}-theme-menu`"
         :aria-label="t('preferences.themeTitle')"
       >
-        <DropdownMenuLabel class="px-2.5 py-2">
+        <DropdownMenuLabel>
           <span class="block text-sm font-semibold text-foreground">{{
             t('preferences.themeTitle')
           }}</span>

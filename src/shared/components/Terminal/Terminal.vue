@@ -59,7 +59,6 @@ async function copy() {
         type="button"
         variant="ghost"
         size="sm"
-        class="h-8 shrink-0 gap-2 text-xs"
         :disabled="state === 'pending'"
         :aria-label="t('terminal.copyLabel', { title: title ?? 'Terminal' })"
         @click="copy"

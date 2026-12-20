@@ -14,3 +14,5 @@ catálogo próprio estão listados abaixo; estes índices não substituem os spe
 | Easter egg | [Marca neon no rodapé](footer-easter-egg/index.md)  |
 
 Regressões dos fluxos existentes: [navegação e contrato do dashboard](regressions.md).
+
+Revisão transversal do design system: [escopo e validação](design-system-review.md).

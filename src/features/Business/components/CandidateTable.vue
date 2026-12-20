@@ -63,12 +63,12 @@ watch([search, stage, () => props.candidates], () => {
   page.value = 1
   selected.value = undefined
 })
-const stageClasses = {
-  screening: 'bg-muted text-muted-foreground',
-  interview: 'bg-primary/10 text-primary-700',
-  offer: 'bg-amber-500/10 text-amber-700 dark:text-amber-300',
-  hired: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
-}
+const stageVariants = {
+  screening: 'secondary',
+  interview: 'outline',
+  offer: 'outline',
+  hired: 'default',
+} as const
 </script>
 
 <template>
@@ -158,7 +158,7 @@ const stageClasses = {
             t(`dashboard.roles.${role(candidate)}`)
           }}</TableCell>
           <TableCell
-            ><Badge variant="secondary" :class="stageClasses[candidate.stage]">{{
+            ><Badge :variant="stageVariants[candidate.stage]">{{
               t(`dashboard.stages.${candidate.stage}`)
             }}</Badge></TableCell
           >

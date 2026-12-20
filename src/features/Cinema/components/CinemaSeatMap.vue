@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Button } from '@/shared/ui/button'
 import { useI18n } from 'vue-i18n'
 import { HugeiconsIcon } from '@hugeicons/vue'
 import { ArmchairIcon } from '@hugeicons/core-free-icons'
@@ -11,11 +12,11 @@ const { t } = useI18n()
 
 <template>
   <div data-testid="vue-orbit-cinema-seats" class="space-y-5">
-    <div class="relative mx-auto max-w-64 text-center text-lime-300">
+    <div class="relative mx-auto max-w-64 text-center text-primary">
       <svg viewBox="0 0 320 48" class="w-full" aria-hidden="true">
         <path d="M8 40 Q160 -12 312 40" fill="none" stroke="currentColor" stroke-width="3" />
       </svg>
-      <p class="text-[10px] tracking-[0.3em] uppercase">{{ t('cinema.screen') }} · LUX</p>
+      <p class="text-xs tracking-[0.3em] uppercase">{{ t('cinema.screen') }} · LUX</p>
     </div>
     <div class="space-y-4" :aria-label="t('cinema.seats')">
       <div
@@ -23,8 +24,8 @@ const { t } = useI18n()
         :key="row"
         class="grid grid-cols-[0.75rem_repeat(8,minmax(0,1fr))] items-center gap-1"
       >
-        <span class="text-[10px] uppercase text-zinc-500">{{ row }}</span>
-        <button
+        <span class="text-xs uppercase text-muted-foreground">{{ row }}</span>
+        <Button
           v-for="number in 8"
           :key="number"
           :data-testid="`vue-orbit-cinema-seat-${row}${number}`"
@@ -38,25 +39,26 @@ const { t } = useI18n()
             })
           "
           :aria-pressed="selected.includes(`${row}${number}`)"
-          class="flex aspect-square items-center justify-center rounded-md transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-300 disabled:cursor-not-allowed disabled:opacity-20"
-          :class="
-            selected.includes(`${row}${number}`) ? 'bg-lime-300/15 text-lime-300' : 'text-zinc-500'
-          "
+          size="icon-xs"
+          class="size-full aspect-square"
+          :variant="selected.includes(`${row}${number}`) ? 'default' : 'ghost'"
           @click="emit('toggle', `${row}${number}`)"
         >
           <HugeiconsIcon :icon="ArmchairIcon" class="size-5" aria-hidden="true" />
-        </button>
+        </Button>
       </div>
     </div>
-    <div class="flex flex-wrap justify-center gap-3 text-[9px] text-zinc-400">
+    <div class="flex flex-wrap justify-center gap-3 text-xs text-muted-foreground">
       <span class="flex items-center gap-1"
-        ><span class="size-1.5 rounded-full bg-zinc-500"></span>{{ t('cinema.available') }}</span
+        ><span class="size-1.5 rounded-full bg-muted-foreground"></span
+        >{{ t('cinema.available') }}</span
       >
       <span class="flex items-center gap-1"
-        ><span class="size-1.5 rounded-full bg-lime-300"></span>{{ t('cinema.selected') }}</span
+        ><span class="size-1.5 rounded-full bg-primary"></span>{{ t('cinema.selected') }}</span
       >
       <span class="flex items-center gap-1"
-        ><span class="size-1.5 rounded-full bg-zinc-700"></span>{{ t('cinema.occupied') }}</span
+        ><span class="size-1.5 rounded-full bg-muted-foreground/40"></span
+        >{{ t('cinema.occupied') }}</span
       >
     </div>
   </div>

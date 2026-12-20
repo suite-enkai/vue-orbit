@@ -24,20 +24,12 @@ const { t } = useI18n()
       aria-labelledby="home-title"
       class="flex flex-col items-center px-2 py-12 text-center sm:px-6 md:py-20 lg:py-24"
     >
-      <RouterLink
-        data-testid="vue-orbit-home-about"
-        to="/about"
-        class="mb-8 inline-flex max-w-full items-center gap-2 rounded-full border p-1 pr-2 text-xs font-medium transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:gap-3 sm:text-sm"
-      >
-        <span class="shrink-0 rounded-full bg-foreground px-3 py-1 text-background">Vue Orbit</span>
-        <span>{{ t('home.about') }}</span>
-        <span
-          class="flex size-6 shrink-0 items-center justify-center rounded-full bg-muted"
-          aria-hidden="true"
-        >
-          <HugeiconsIcon :icon="ArrowRight01Icon" class="size-4" />
-        </span>
-      </RouterLink>
+      <Button as-child variant="outline" class="mb-8 max-w-full">
+        <RouterLink data-testid="vue-orbit-home-about" to="/about">
+          Vue Orbit {{ t('home.about')
+          }}<HugeiconsIcon :icon="ArrowRight01Icon" aria-hidden="true" />
+        </RouterLink>
+      </Button>
       <h1
         id="home-title"
         data-testid="vue-orbit-home-title"
@@ -77,18 +69,13 @@ const { t } = useI18n()
       <div
         class="mt-9 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row"
       >
-        <Button as-child size="lg" class="h-12 w-full gap-3 rounded-full px-6 text-sm sm:w-auto">
+        <Button as-child size="lg" class="w-full sm:w-auto">
           <RouterLink data-testid="vue-orbit-home-guide" to="/maintenance">
             {{ t('home.guide') }}
             <HugeiconsIcon :icon="ArrowRight01Icon" class="size-4" aria-hidden="true" />
           </RouterLink>
         </Button>
-        <Button
-          as-child
-          variant="ghost"
-          size="lg"
-          class="h-12 w-full gap-3 rounded-full px-6 text-sm sm:w-auto"
-        >
+        <Button as-child variant="ghost" size="lg" class="w-full sm:w-auto">
           <RouterLink data-testid="vue-orbit-home-explore-hero" to="/demo">
             {{ t('home.explore') }}
             <HugeiconsIcon :icon="ArrowRight01Icon" class="size-4" aria-hidden="true" />

@@ -505,3 +505,14 @@ As chaves vêm de conjuntos estáticos, únicos na seção e independentes do id
 | `vue-orbit-about-enkai-link`                   | `src/features/About/views/AboutHomeView.vue`             | Acessar o site da Suite enkai                    |
 | `vue-orbit-footer-enkai-link`                  | `src/shared/components/AppFooter/AppFooter.vue`          | Identificação da Suite enkai e acesso a enkai.cc |
 | `vue-orbit-maintenance-install-docs-{step.id}` | `src/features/Maintenance/views/MaintenanceHomeView.vue` | Abrir a documentação oficial da ferramenta       |
+
+## Sessões com Select estilizado
+
+| Seletor                                     | Arquivo                                 | Finalidade                                                           |
+| ------------------------------------------- | --------------------------------------- | -------------------------------------------------------------------- |
+| `vue-orbit-cinema-session-menu`             | `src/features/Cinema/CinemaFeature.vue` | Lista de sessões por Teleport, com role listbox.                     |
+| `vue-orbit-cinema-session-option-{item.id}` | `src/features/Cinema/CinemaFeature.vue` | Opções do catálogo estável `sessions`: morning, afternoon e evening. |
+
+O seletor `vue-orbit-cinema-session` identifica o trigger do Select (combobox).
+`vue-orbit-crm-show-target` identifica o Checkbox com role checkbox e estado
+`aria-checked`, mantendo seu ID anterior.

@@ -236,8 +236,7 @@ for (const width of [390, 1440]) {
         process.platform === 'darwin' && testInfo.project.name === 'webkit' ? 'Alt+Tab' : 'Tab',
       )
       await expect(about).toBeFocused()
-      await expect(about).toHaveCSS('outline-style', 'solid')
-      await expect(about).toHaveCSS('outline-width', '2px')
+      await expect(about).not.toHaveCSS('box-shadow', 'none')
       await page.getByTestId('vue-orbit-navigation-bar').screenshot({
         path: `/private/tmp/vue-orbit-focus-${width}-${theme}-${testInfo.project.name}.png`,
       })
@@ -252,6 +251,14 @@ for (const width of [390, 1440]) {
         'vue-orbit-navigation-packages',
         'vue-orbit-navigation-agent',
         'vue-orbit-navigation-about',
+      ]) {
+        const link = page.getByTestId(id)
+        await link.focus()
+        await expect(link).toBeFocused()
+        await expect(link).toHaveCSS('border-color', 'rgb(133, 51, 184)')
+        await expect(link).not.toHaveCSS('box-shadow', 'none')
+      }
+      for (const id of [
         'vue-orbit-footer-brand',
         'vue-orbit-footer-enkai-link',
         'vue-orbit-footer-link-explore-home',

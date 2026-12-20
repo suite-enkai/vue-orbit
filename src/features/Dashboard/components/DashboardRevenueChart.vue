@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Button } from '@/shared/ui/button'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { RevenueSeries } from '../data/fixtures'
@@ -44,7 +45,7 @@ const compact = (value: number) =>
   <figure :data-testid="`vue-orbit-crm-revenue-${testScope}-chart`" class="space-y-4">
     <div class="grid grid-cols-[2rem_minmax(0,1fr)] gap-2">
       <div
-        class="flex h-52 flex-col justify-between text-right text-[10px] tabular-nums text-muted-foreground"
+        class="flex h-52 flex-col justify-between text-right text-xs tabular-nums text-muted-foreground"
       >
         <span v-for="tick in [4, 3, 2, 1, 0]" :key="tick">{{ compact((ceiling * tick) / 4) }}</span>
       </div>
@@ -112,27 +113,23 @@ const compact = (value: number) =>
             '--tooltip-y': `${(y(active.value) / 200) * 100}%`,
           }"
         >
-          <p class="text-[10px] text-muted-foreground">{{ date(active.id) }}</p>
+          <p class="text-xs text-muted-foreground">{{ date(active.id) }}</p>
           <p class="mt-1 font-semibold tabular-nums">{{ money(active.value) }}</p>
         </div>
       </div>
     </div>
     <div class="flex flex-wrap justify-between gap-1 pl-10">
-      <button
+      <Button
         v-for="point in markers"
         :key="point.id"
         :data-testid="`vue-orbit-crm-revenue-${testScope}-date-${point.id}`"
         :aria-pressed="active.id === point.id"
-        class="rounded-full px-2 py-1 text-[10px] transition-colors focus-visible:outline-2 focus-visible:outline-ring"
-        :class="
-          active.id === point.id
-            ? 'bg-primary text-primary-foreground'
-            : 'text-muted-foreground hover:bg-muted'
-        "
+        size="xs"
+        :variant="active.id === point.id ? 'secondary' : 'ghost'"
         @click="selectedId = point.id"
       >
         {{ date(point.id) }}
-      </button>
+      </Button>
     </div>
     <figcaption class="sr-only">
       <span v-for="point in points" :key="point.id"

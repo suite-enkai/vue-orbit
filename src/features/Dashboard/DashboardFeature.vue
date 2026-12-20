@@ -19,6 +19,7 @@ import {
 } from '@hugeicons/core-free-icons'
 import { useAppMotion } from '@/shared/composables/useAppMotion'
 import { Button } from '@/shared/ui/button'
+import { Checkbox } from '@/shared/ui/checkbox'
 import { Input } from '@/shared/ui/input'
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/shared/ui/select'
 import { Badge } from '@/shared/ui/badge'
@@ -121,49 +122,45 @@ const detailItems = computed(() => {
             class="size-6 text-primary"
             aria-hidden="true"
           />Orbit CRM</span
-        ><Badge variant="secondary" class="text-[9px]">{{ t('crm.demo') }}</Badge>
+        ><Badge variant="secondary">{{ t('crm.demo') }}</Badge>
       </div>
       <div class="relative">
         <HugeiconsIcon
           :icon="Search01Icon"
-          class="absolute top-2.5 left-3 size-3.5 text-muted-foreground"
+          class="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 size-3.5 text-muted-foreground"
           aria-hidden="true"
         /><Input
           v-model="search"
           data-testid="vue-orbit-crm-search"
           :aria-label="t('crm.search')"
           :placeholder="t('crm.search')"
-          class="h-9 rounded-xl pl-9 text-xs"
+          class="pl-9"
         />
       </div>
       <nav :aria-label="t('crm.navigation')" class="space-y-2">
-        <p class="px-2 text-[10px] font-medium text-muted-foreground">{{ t('crm.platform') }}</p>
-        <div class="grid grid-cols-2 gap-1 sm:grid-cols-3 lg:grid-cols-1">
-          <button
+        <p class="px-2 text-xs font-medium text-muted-foreground">{{ t('crm.platform') }}</p>
+        <div class="grid grid-cols-1 gap-1 sm:grid-cols-2 lg:grid-cols-1">
+          <Button
             v-for="item in navItems"
             :key="item.id"
             :data-testid="`vue-orbit-crm-nav-${item.id}`"
             :aria-pressed="activeNav === item.id"
-            class="flex items-center gap-2 rounded-xl px-2.5 py-2.5 text-left text-xs transition-colors focus-visible:outline-2 focus-visible:outline-ring"
-            :class="
-              activeNav === item.id
-                ? 'bg-primary/10 font-semibold text-primary'
-                : 'text-muted-foreground hover:bg-muted hover:text-foreground'
-            "
+            class="h-auto min-h-8 justify-start whitespace-normal text-left"
+            :variant="activeNav === item.id ? 'secondary' : 'ghost'"
             @click="navigate(item.id, $event)"
           >
             <HugeiconsIcon :icon="item.icon" class="size-4 shrink-0" aria-hidden="true" />{{
               t(`crm.nav.${item.id}`)
             }}
-          </button>
+          </Button>
         </div>
       </nav>
       <div class="space-y-2">
-        <p class="px-2 text-[10px] font-medium text-muted-foreground">{{ t('crm.system') }}</p>
+        <p class="px-2 text-xs font-medium text-muted-foreground">{{ t('crm.system') }}</p>
         <Button
           data-testid="vue-orbit-crm-settings"
           variant="ghost"
-          class="w-full justify-start rounded-xl text-xs text-muted-foreground"
+          class="w-full justify-start"
           @click="openPanel('settings', $event)"
           ><HugeiconsIcon :icon="Settings01Icon" aria-hidden="true" />{{
             t('crm.settings')
@@ -172,21 +169,22 @@ const detailItems = computed(() => {
       </div>
       <div class="mt-auto hidden space-y-4 pt-10 lg:block">
         <div class="space-y-3 rounded-2xl bg-muted/65 p-3">
-          <p class="text-[10px] text-muted-foreground">{{ t('crm.whatsNew') }}</p>
+          <p class="text-xs text-muted-foreground">{{ t('crm.whatsNew') }}</p>
           <p class="text-xs">{{ t('crm.newsPipeline') }}</p>
           <p class="text-xs">{{ t('crm.newsSync') }}</p>
-          <button
+          <Button
             data-testid="vue-orbit-crm-news"
-            class="text-[10px] font-medium text-primary hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+            variant="link"
+            size="sm"
             @click="openPanel('news', $event)"
           >
             {{ t('crm.allNews') }} ↗
-          </button>
+          </Button>
         </div>
         <Button
           data-testid="vue-orbit-crm-help"
           variant="ghost"
-          class="w-full justify-start text-xs text-muted-foreground"
+          class="w-full justify-start"
           @click="openPanel('help', $event)"
           ><HugeiconsIcon :icon="HelpCircleIcon" aria-hidden="true" />{{ t('crm.help') }}</Button
         >
@@ -194,7 +192,7 @@ const detailItems = computed(() => {
       <Button
         data-testid="vue-orbit-crm-customize"
         variant="outline"
-        class="justify-start rounded-xl text-xs"
+        class="h-auto min-h-8 justify-start whitespace-normal text-left"
         @click="openPanel('settings', $event)"
         ><HugeiconsIcon :icon="Settings01Icon" aria-hidden="true" />{{ t('crm.customize') }}</Button
       >
@@ -214,10 +212,7 @@ const detailItems = computed(() => {
           <p class="mt-1 text-xs text-muted-foreground">{{ t('crm.subtitle') }}</p>
         </div>
         <Select v-model="period">
-          <SelectTrigger
-            data-testid="vue-orbit-crm-period"
-            :aria-label="t('crm.period')"
-            class="text-xs"
+          <SelectTrigger data-testid="vue-orbit-crm-period" :aria-label="t('crm.period')"
             ><SelectValue
           /></SelectTrigger>
           <SelectContent data-testid="vue-orbit-crm-period-menu" :aria-label="t('crm.period')">
@@ -232,10 +227,10 @@ const detailItems = computed(() => {
         </Select>
       </header>
       <div class="grid gap-3 sm:grid-cols-3">
-        <Card data-testid="vue-orbit-crm-metric-leads" class="gap-4 rounded-2xl"
+        <Card data-testid="vue-orbit-crm-metric-leads" class="gap-4"
           ><CardHeader class="flex items-center justify-between gap-2"
             ><h2 class="text-xs text-muted-foreground">{{ t('crm.metrics.leads') }}</h2>
-            <span class="flex items-center text-[10px] text-primary"
+            <span class="flex items-center text-xs text-primary"
               ><HugeiconsIcon :icon="ArrowUpRight01Icon" class="size-3" aria-hidden="true" />{{
                 percentage(8)
               }}</span
@@ -243,16 +238,16 @@ const detailItems = computed(() => {
           ><CardContent
             ><p class="text-3xl font-semibold tracking-tight">
               {{ stats.leads }}
-              <span class="text-[10px] font-medium text-primary"
+              <span class="text-xs font-medium text-primary"
                 >+24 <span class="text-muted-foreground">{{ t('crm.lastWeek') }}</span></span
               >
             </p></CardContent
           ></Card
         >
-        <Card data-testid="vue-orbit-crm-metric-conversion" class="gap-4 rounded-2xl"
+        <Card data-testid="vue-orbit-crm-metric-conversion" class="gap-4"
           ><CardHeader class="flex items-center justify-between gap-2"
             ><h2 class="text-xs text-muted-foreground">{{ t('crm.metrics.conversion') }}</h2>
-            <span class="flex items-center text-[10px] text-primary"
+            <span class="flex items-center text-xs text-primary"
               ><HugeiconsIcon :icon="ArrowUpRight01Icon" class="size-3" aria-hidden="true" />{{
                 percentage(2)
               }}</span
@@ -260,16 +255,16 @@ const detailItems = computed(() => {
           ><CardContent
             ><p class="text-3xl font-semibold tracking-tight">
               {{ stats.conversion }}%
-              <span class="text-[10px] font-medium text-primary"
+              <span class="text-xs font-medium text-primary"
                 >+8 <span class="text-muted-foreground">{{ t('crm.lastWeek') }}</span></span
               >
             </p></CardContent
           ></Card
         >
-        <Card data-testid="vue-orbit-crm-metric-cycle" class="gap-4 rounded-2xl"
+        <Card data-testid="vue-orbit-crm-metric-cycle" class="gap-4"
           ><CardHeader class="flex items-center justify-between gap-2"
             ><h2 class="text-xs text-muted-foreground">{{ t('crm.metrics.cycle') }}</h2>
-            <span class="flex items-center text-[10px] text-destructive"
+            <span class="flex items-center text-xs text-destructive"
               ><HugeiconsIcon :icon="ArrowDownRight01Icon" class="size-3" aria-hidden="true" />{{
                 percentage(4)
               }}</span
@@ -277,12 +272,12 @@ const detailItems = computed(() => {
           ><CardContent
             ><p class="text-3xl font-semibold tracking-tight">
               {{ stats.cycle }}<span class="ml-1 text-lg">{{ t('crm.days') }}</span
-              ><span class="ml-2 text-[10px] font-medium text-primary">−1 {{ t('crm.days') }}</span>
+              ><span class="ml-2 text-xs font-medium text-primary">−1 {{ t('crm.days') }}</span>
             </p></CardContent
           ></Card
         >
       </div>
-      <Card class="gap-5 rounded-2xl"
+      <Card class="gap-5"
         ><CardHeader class="flex flex-wrap items-center justify-between gap-3"
           ><div>
             <h2 class="text-xs text-muted-foreground">{{ t('crm.revenue.title') }}</h2>
@@ -293,7 +288,7 @@ const detailItems = computed(() => {
               {{ money(stats.revenue) }}
             </p>
           </div>
-          <p class="flex items-center gap-1 text-[10px] text-muted-foreground">
+          <p class="flex items-center gap-1 text-xs text-muted-foreground">
             <HugeiconsIcon
               :icon="ArrowUpRight01Icon"
               class="size-3 text-primary"
@@ -308,20 +303,17 @@ const detailItems = computed(() => {
             :show-target="showTarget" /></CardContent
       ></Card>
       <div class="grid items-start gap-4 xl:grid-cols-2">
-        <Card class="min-w-0 gap-5 rounded-2xl"
+        <Card class="min-w-0 gap-5"
           ><CardHeader
             ><CardTitle><h2 class="text-sm">{{ t('crm.leadsTitle') }}</h2></CardTitle></CardHeader
           ><CardContent class="space-y-6">
             <Tabs default-value="status" class="space-y-4"
-              ><TabsList
-                :aria-label="t('crm.leadsTitle')"
-                class="grid w-full grid-cols-3 rounded-xl"
+              ><TabsList :aria-label="t('crm.leadsTitle')" class="flex w-full flex-wrap"
                 ><TabsTrigger
                   v-for="view in leadViews"
                   :key="view"
                   :value="view"
                   :data-testid="`vue-orbit-crm-lead-tab-${view}`"
-                  class="min-w-0 rounded-lg px-1 text-[10px]"
                   >{{ t(`crm.views.${view}`) }}</TabsTrigger
                 ></TabsList
               ><TabsContent
@@ -347,12 +339,12 @@ const detailItems = computed(() => {
                     class="space-y-2 rounded-xl border p-3"
                   >
                     <span :class="groupColors[index]" class="block h-1 w-7 rounded-full"></span>
-                    <h3 class="text-[10px] text-muted-foreground">
+                    <h3 class="text-xs text-muted-foreground">
                       {{ t(`crm.groups.${group.id}`) }}
                     </h3>
                     <p class="text-xl font-semibold tabular-nums">
                       {{ group.count }}
-                      <span class="text-[10px] font-normal text-muted-foreground">leads</span>
+                      <span class="text-xs font-normal text-muted-foreground">leads</span>
                     </p>
                   </article>
                 </div></TabsContent
@@ -364,7 +356,7 @@ const detailItems = computed(() => {
                 <span
                   data-testid="vue-orbit-crm-contact-count"
                   role="status"
-                  class="text-[10px] text-muted-foreground"
+                  class="text-xs text-muted-foreground"
                   >{{ t('crm.results', { count: filtered.length }) }}</span
                 >
               </div>
@@ -384,14 +376,14 @@ const detailItems = computed(() => {
                   class="flex items-center gap-2"
                 >
                   <span
-                    class="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-[10px] font-semibold"
+                    class="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-semibold"
                     >{{ contact.initials }}</span
                   >
                   <div class="min-w-0 flex-1">
                     <p class="truncate text-xs font-medium">{{ contact.name }}</p>
-                    <p class="truncate text-[10px] text-muted-foreground">{{ contact.company }}</p>
+                    <p class="truncate text-xs text-muted-foreground">{{ contact.company }}</p>
                   </div>
-                  <Badge variant="secondary" class="max-w-28 truncate text-[9px]">{{
+                  <Badge variant="secondary" class="max-w-28 truncate">{{
                     t(`crm.groups.${contact.stage}`)
                   }}</Badge>
                 </li>
@@ -414,7 +406,7 @@ const detailItems = computed(() => {
           data-testid="vue-orbit-crm-retention-region"
           class="rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
         >
-          <Card class="gap-5 rounded-2xl"
+          <Card class="gap-5"
             ><CardHeader
               ><CardTitle
                 ><h2 class="text-sm">{{ t('crm.retention.title') }}</h2></CardTitle
@@ -422,19 +414,19 @@ const detailItems = computed(() => {
             ><CardContent class="space-y-5"
               ><p class="text-3xl font-semibold tracking-tight">
                 95%
-                <span class="text-[10px] font-medium text-primary"
+                <span class="text-xs font-medium text-primary"
                   >+12% <span class="text-muted-foreground">{{ t('crm.lastMonth') }}</span></span
                 >
               </p>
               <DashboardRetentionChart test-scope="overview" />
-              <p class="border-t pt-4 text-[10px] leading-5 text-muted-foreground">
+              <p class="border-t pt-4 text-xs leading-5 text-muted-foreground">
                 {{ t('crm.retention.hint') }}
               </p></CardContent
             ></Card
           >
         </div>
       </div>
-      <p class="text-[10px] text-muted-foreground">{{ t('crm.disclaimer') }}</p>
+      <p class="text-xs text-muted-foreground">{{ t('crm.disclaimer') }}</p>
     </div>
     <Dialog v-model:open="dialogOpen"
       ><DialogContent
@@ -448,11 +440,7 @@ const detailItems = computed(() => {
           v-if="panel === 'settings'"
           class="flex items-center justify-between gap-3 rounded-xl border p-3 text-sm"
           >{{ t('crm.target')
-          }}<input
-            v-model="showTarget"
-            data-testid="vue-orbit-crm-show-target"
-            type="checkbox"
-            class="size-4 accent-primary"
+          }}<Checkbox v-model="showTarget" data-testid="vue-orbit-crm-show-target"
         /></label>
         <ul v-else class="space-y-3">
           <li

@@ -50,6 +50,10 @@ release. Add a tool name to select part of the graph. For example, run
 ## Rules for Using and Creating Components
 
 - Before creating a new component, check whether a suitable shadcn-vue component already exists and prioritize using it.
+- Avoid overriding shared component colors, typography, borders, radii, or dimensions in screens without a functional need. Prefer existing variants and sizes; document necessary exceptions in `DESIGN.md`.
+- Always prioritize the project's styled components in `shared/ui` and `shared/components` over native visible controls, preserving the Vue Orbit design system and semantic theme tokens.
+- For option dropdowns, always use `Select`, `SelectTrigger`, `SelectValue`, `SelectContent`, and `SelectItem` from `@/shared/ui/select`. Never create a visible dropdown with native `<select>`, `<option>`, or `<datalist>` elements. When changing a flow that contains a native dropdown, migrate it to the styled `Select` component.
+- Preserve keyboard accessibility, accessible labels, focus behavior, and light/dark themes when using styled controls. Hidden native elements generated internally by component libraries for form integration are exempt from the visible-control rule.
 - If no suitable shadcn-vue component exists and a new component is needed, follow the project's conventions and use Tailwind CSS.
 - Global components should be placed in `shared/components`.
 - Feature-specific components should be placed in `features/<feature>/components`.

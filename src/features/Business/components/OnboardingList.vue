@@ -62,7 +62,6 @@ function completeNext(person: Onboarding) {
         :data-testid="`vue-orbit-onboarding-${testScope}-progress-${testKey(person.id)}`"
         :model-value="(doneCount(person) / person.tasks.length) * 100"
         :aria-label="t('dashboard.onboarding.progressLabel', { name: person.name })"
-        class="h-1.5"
       />
       <div class="flex flex-wrap items-center justify-between gap-2">
         <p

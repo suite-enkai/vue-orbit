@@ -37,3 +37,12 @@ ser `aria-hidden`, com uma mensagem acessível de carregamento fora dela.
 `Select`, `SelectTrigger`, `SelectValue`, `SelectContent` e `SelectItem` de
 `@/shared/ui/select`. O chamador fornece o nome acessível e seletores únicos
 para o acionador, a lista teleportada e cada opção.
+
+Priorize as variantes e tamanhos existentes antes de passar classes que alterem
+a aparência de um controle. Use classes locais para composição (largura,
+alinhamento, espaçamento entre elementos) e registre exceções funcionais em
+[DESIGN.md](../../../DESIGN.md).
+
+`Checkbox` usa `CheckboxRoot` e `CheckboxIndicator` do Reka UI, os tokens do tema
+e o contrato acessível `role="checkbox"` / `aria-checked`. É controlado por
+`v-model` e suporta teclado e estados desabilitados.

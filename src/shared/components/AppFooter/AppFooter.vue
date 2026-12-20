@@ -110,10 +110,10 @@ const groups = [
         v-if="showCallout"
         data-testid="vue-orbit-footer-callout"
         aria-labelledby="footer-cta-title"
-        class="relative rounded-3xl bg-primary"
+        class="relative rounded-2xl bg-primary text-primary-foreground"
       >
         <div
-          class="relative isolate overflow-hidden rounded-3xl bg-linear-to-b from-black/10 via-black/25 to-black/60 px-6 py-14 text-center text-white shadow-[inset_0_1px_0_#ffffff25] sm:px-12 sm:py-16"
+          class="relative isolate overflow-hidden rounded-2xl px-6 py-14 text-center sm:px-12 sm:py-16"
         >
           <img
             :src="grid"
@@ -124,28 +124,28 @@ const groups = [
           <div class="mx-auto flex max-w-2xl flex-col items-center">
             <div
               aria-hidden="true"
-              class="mb-6 flex size-16 items-center justify-center rounded-2xl border border-white/20 bg-white/10 shadow-[0_0_30px_#ffffff15,inset_0_1px_0_#ffffff15]"
+              class="mb-6 flex size-16 items-center justify-center rounded-2xl"
             >
-              <img src="@/assets/logo.svg" alt="" class="size-9 brightness-0 invert" />
+              <img
+                src="@/assets/logo.svg"
+                alt=""
+                class="size-9 brightness-0 invert dark:invert-0"
+              />
             </div>
             <h2
               id="footer-cta-title"
               data-testid="vue-orbit-footer-cta-title"
-              class="max-w-xl text-3xl leading-tight font-medium tracking-tight text-balance sm:text-[2.5rem]"
+              class="max-w-xl text-3xl leading-tight font-medium tracking-tight text-balance sm:text-4xl"
             >
               {{ t('footer.ctaTitle') }}
             </h2>
             <p
-              class="mt-4 max-w-xl text-sm leading-6 text-white/80 text-pretty sm:text-base sm:leading-7"
+              class="mt-4 max-w-xl text-sm leading-6 text-primary-foreground text-pretty sm:text-base sm:leading-7"
             >
               {{ t('footer.ctaDescription') }}
             </p>
             <motion.div v-bind="interaction" class="mt-8">
-              <Button
-                as-child
-                size="lg"
-                class="h-12 gap-2 rounded-full border border-white/70 bg-white px-8 text-base text-zinc-950 shadow-[0_0_24px_#ffffff30] hover:bg-zinc-100 focus-visible:border-white focus-visible:ring-white/70"
-              >
+              <Button as-child size="lg" variant="secondary">
                 <a
                   data-testid="vue-orbit-footer-github"
                   href="https://github.com/suite-enkai/vue-orbit"
@@ -163,11 +163,11 @@ const groups = [
 
       <div
         :class="{ 'mt-3': showCallout }"
-        class="relative isolate overflow-hidden rounded-4xl border border-border bg-muted/30 text-foreground px-4 pt-7 sm:rounded-[2.5rem] sm:px-8 sm:pt-10"
+        class="relative isolate overflow-hidden rounded-2xl border bg-muted text-foreground px-4 pt-7 sm:px-8 sm:pt-10"
       >
         <div
           data-testid="vue-orbit-footer-bar"
-          class="relative z-10 rounded-3xl border border-border bg-card p-6 text-card-foreground shadow-sm sm:rounded-4xl sm:p-10"
+          class="relative z-10 rounded-2xl border bg-card p-6 text-card-foreground shadow-sm sm:p-10"
         >
           <div class="grid gap-10 lg:grid-cols-[1.3fr_1.7fr] lg:gap-16">
             <div class="space-y-4">

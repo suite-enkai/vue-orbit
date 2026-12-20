@@ -121,6 +121,13 @@ test('Dashboard: temas semânticos, responsividade e movimento reduzido', async 
     animations: 'disabled',
   })
   await page.setViewportSize({ width: 320, height: 844 })
+  for (const action of ['overview', 'contacts', 'deals', 'calendar', 'analytics', 'workflows']) {
+    expect(
+      await page
+        .getByTestId(`vue-orbit-crm-nav-${action}`)
+        .evaluate((element) => element.scrollWidth <= element.clientWidth),
+    ).toBe(true)
+  }
   expect(await page.locator('html').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(
     320,
   )

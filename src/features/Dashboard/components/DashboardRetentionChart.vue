@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Button } from '@/shared/ui/button'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { retention, retentionMonths } from '../data/fixtures'
@@ -18,12 +19,13 @@ const month = (value: string) =>
 <template>
   <figure :data-testid="`vue-orbit-crm-retention-${testScope}-chart`" class="space-y-5">
     <div class="flex flex-wrap gap-2">
-      <button
+      <Button
         v-for="series in retention"
         :key="series.id"
         :data-testid="`vue-orbit-crm-retention-${testScope}-toggle-${series.id}`"
         :aria-pressed="enabled.includes(series.id)"
-        class="flex items-center gap-1.5 rounded-md px-1 py-1 text-[10px] text-muted-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
+        variant="ghost"
+        size="xs"
         @click="toggle(series.id)"
       >
         <span
@@ -31,7 +33,7 @@ const month = (value: string) =>
           :class="[series.marker, enabled.includes(series.id) ? 'opacity-100' : 'opacity-20']"
         ></span
         >{{ t(`crm.segments.${series.id}`) }}
-      </button>
+      </Button>
     </div>
     <svg
       v-if="enabled.length"
@@ -68,7 +70,7 @@ const month = (value: string) =>
     >
       {{ t('crm.retention.empty') }}
     </p>
-    <div class="grid grid-cols-6 gap-1 text-center text-[10px] text-muted-foreground">
+    <div class="grid grid-cols-6 gap-1 text-center text-xs text-muted-foreground">
       <span v-for="date in retentionMonths" :key="date">{{ month(date) }}</span>
     </div>
   </figure>

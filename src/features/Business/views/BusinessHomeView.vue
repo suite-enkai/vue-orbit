@@ -138,7 +138,7 @@ function exportReport() {
           <p class="text-xs font-medium tracking-wide text-muted-foreground">
             {{ t('dashboard.workspace') }}
           </p>
-          <Badge variant="outline" class="gap-1.5 text-[10px] font-normal"
+          <Badge variant="outline" class="gap-1.5"
             ><span class="size-1.5 rounded-full bg-primary" />{{ t('dashboard.mock') }}</Badge
           >
         </div>
@@ -395,7 +395,6 @@ function exportReport() {
                         reducedMotion || !revealed ? '0ms' : `${80 + index * 65}ms`,
                     }"
                     :class="[
-                      'h-1.5',
                       reducedMotion
                         ? '[&_[data-slot=progress-indicator]]:duration-0'
                         : '[&_[data-slot=progress-indicator]]:duration-700 [&_[data-slot=progress-indicator]]:ease-[cubic-bezier(0.22,1,0.36,1)] [&_[data-slot=progress-indicator]]:[transition-delay:var(--pipeline-delay)]',
@@ -462,7 +461,6 @@ function exportReport() {
                       '--team-delay': reducedMotion || !revealed ? '0ms' : `${70 + index * 55}ms`,
                     }"
                     :class="[
-                      'h-1.5',
                       reducedMotion
                         ? '[&_[data-slot=progress-indicator]]:duration-0'
                         : '[&_[data-slot=progress-indicator]]:duration-700 [&_[data-slot=progress-indicator]]:ease-[cubic-bezier(0.22,1,0.36,1)] [&_[data-slot=progress-indicator]]:[transition-delay:var(--team-delay)]',
@@ -511,12 +509,10 @@ function exportReport() {
                   />
                 </div>
                 <div class="flex flex-wrap gap-1.5">
-                  <Badge variant="secondary" class="font-normal">{{
+                  <Badge variant="secondary">{{
                     t(`dashboard.departments.${job.department}`)
                   }}</Badge
-                  ><Badge variant="outline" class="font-normal">{{
-                    t(`dashboard.models.${job.model}`)
-                  }}</Badge>
+                  ><Badge variant="outline">{{ t(`dashboard.models.${job.model}`) }}</Badge>
                 </div>
                 <p class="text-xs text-muted-foreground">
                   {{
@@ -571,9 +567,7 @@ function exportReport() {
                   </p>
                   <p class="text-xs font-medium">{{ formatDate(interview.at, locale, true) }}</p>
                 </div>
-                <Badge variant="secondary" class="h-fit font-normal">{{
-                  t('dashboard.agenda.scheduled')
-                }}</Badge>
+                <Badge variant="secondary">{{ t('dashboard.agenda.scheduled') }}</Badge>
               </article>
             </CardContent>
           </Card>

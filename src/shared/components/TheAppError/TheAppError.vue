@@ -133,14 +133,12 @@ async function copyDetails() {
 }
 
 const rootClasses = computed(() => {
-  const base =
-    'rounded-md border text-red-800 dark:text-red-200 bg-red-50 dark:bg-red-900/30 border-red-200 dark:border-red-800'
   const banner = 'w-full not-prose'
   const card = 'p-4'
   const inline = 'inline-flex items-start gap-3 p-2'
   const compact = props.compact ? 'p-2 text-sm' : ''
   const byVariant = props.variant === 'banner' ? banner : props.variant === 'inline' ? inline : card
-  return [base, byVariant, compact].join(' ')
+  return [byVariant, compact].join(' ')
 })
 </script>
 
@@ -156,7 +154,7 @@ const rootClasses = computed(() => {
       <div v-if="showIcon" class="pt-0.5">
         <!-- Ícone: triângulo de alerta -->
         <svg
-          class="w-5 h-5 md:w-6 md:h-6 text-red-600 dark:text-red-400"
+          class="w-5 h-5 md:w-6 md:h-6 text-destructive"
           viewBox="0 0 24 24"
           fill="none"
           aria-hidden="true"
@@ -171,7 +169,7 @@ const rootClasses = computed(() => {
       </div>
 
       <div class="flex-1 min-w-0">
-        <AlertTitle class="font-semibold leading-tight" :class="compact ? 'text-sm' : 'text-base'">
+        <AlertTitle>
           {{ title }}
         </AlertTitle>
 
@@ -187,13 +185,13 @@ const rootClasses = computed(() => {
         <details v-if="detailsText" class="mt-2 group">
           <summary
             :data-testid="`vue-orbit-error-${testScope}-details-toggle`"
-            class="cursor-pointer select-none text-xs underline underline-offset-4 decoration-red-400/70 hover:opacity-90"
+            class="cursor-pointer select-none text-xs underline underline-offset-4 decoration-destructive/70 hover:opacity-90"
           >
             Mostrar detalhes técnicos
           </summary>
           <pre
             :data-testid="`vue-orbit-error-${testScope}-details`"
-            class="mt-2 max-h-64 overflow-auto rounded bg-black/5 dark:bg-white/5 p-3 text-xs text-red-900 dark:text-red-100"
+            class="mt-2 max-h-64 overflow-auto rounded bg-muted p-3 text-xs text-foreground"
           ><code>{{ detailsText }}</code></pre>
         </details>
 
@@ -204,7 +202,6 @@ const rootClasses = computed(() => {
             size="sm"
             v-if="showRetry"
             type="button"
-            class="inline-flex items-center gap-1.5 rounded-md border border-red-300 dark:border-red-700 px-3 py-1.5 text-xs font-medium hover:bg-red-100 dark:hover:bg-red-900/40"
             :data-testid="`vue-orbit-error-${testScope}-retry`"
             @click="emit('retry')"
           >
@@ -232,7 +229,6 @@ const rootClasses = computed(() => {
             size="sm"
             v-if="showCopy"
             type="button"
-            class="inline-flex items-center gap-1.5 rounded-md border border-red-300 dark:border-red-700 px-3 py-1.5 text-xs font-medium hover:bg-red-100 dark:hover:bg-red-900/40 disabled:opacity-60"
             :disabled="copying"
             :data-testid="`vue-orbit-error-${testScope}-copy`"
             @click="copyDetails"
@@ -269,10 +265,10 @@ const rootClasses = computed(() => {
 
       <Button
         variant="outline"
-        size="sm"
+        size="icon-sm"
         v-if="dismissible"
         type="button"
-        class="ml-2 shrink-0 rounded-md p-1 text-red-700 hover:bg-red-100 dark:text-red-200 dark:hover:bg-red-900/40"
+        class="ml-2 shrink-0"
         aria-label="Fechar"
         :data-testid="`vue-orbit-error-${testScope}-close`"
         @click="emit('close')"
