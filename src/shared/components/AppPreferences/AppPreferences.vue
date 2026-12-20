@@ -53,6 +53,7 @@ const themeIcon = computed(() => themeIcons[theme.value])
         <Button
           variant="ghost"
           size="sm"
+          :class="embedded && 'gap-2 rounded-full px-2.5 text-xs'"
           :data-testid="`vue-orbit-preferences-${testScope}-language-trigger`"
           :aria-label="t('preferences.languageTrigger', { language: t(currentLanguage.label) })"
         >
@@ -111,6 +112,7 @@ const themeIcon = computed(() => themeIcons[theme.value])
         <Button
           variant="ghost"
           size="sm"
+          :class="embedded && 'gap-2 rounded-full px-2.5 text-xs'"
           :data-testid="`vue-orbit-preferences-${testScope}-theme-trigger`"
           :aria-label="
             t('preferences.themeTrigger', { theme: t(`preferences.themes.${theme}.label`) })

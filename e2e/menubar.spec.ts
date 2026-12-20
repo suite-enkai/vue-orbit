@@ -21,6 +21,22 @@ for (const viewport of [
     await expect(menubar).toHaveAccessibleName('Navegação principal')
     const home = page.getByTestId('vue-orbit-navigation-home')
     await expect(home).toHaveAttribute('aria-current', 'page')
+    await expect(home).toHaveCSS('height', viewport.name === 'desktop' ? '48px' : '44px')
+    const indicator = home.getByTestId('vue-orbit-navigation-indicator-home')
+    await expect(indicator).toBeVisible()
+    await expect(indicator).toHaveCSS(
+      'border-top-left-radius',
+      await home.evaluate(
+        (element) =>
+          element.ownerDocument.defaultView!.getComputedStyle(element).borderTopLeftRadius,
+      ),
+    )
+    expect(
+      await bar.evaluate((element) => {
+        const { borderTopLeftRadius } = element.ownerDocument.defaultView!.getComputedStyle(element)
+        return Number.parseFloat(borderTopLeftRadius) >= element.clientHeight / 2
+      }),
+    ).toBe(viewport.name === 'desktop')
     await home.focus()
     // WebKit no macOS segue a preferência do sistema: Option+Tab inclui links.
     await home.press(
@@ -113,6 +129,12 @@ for (const viewport of [
     )
     for (const theme of ['dark', 'light']) {
       await page.getByTestId('vue-orbit-preferences-header-theme-trigger').click()
+      await expect(page.getByTestId('vue-orbit-preferences-header-theme-menu')).toHaveCount(1)
+      for (const option of ['light', 'dark', 'auto']) {
+        await expect(page.getByTestId(`vue-orbit-preferences-header-theme-${option}`)).toHaveCount(
+          1,
+        )
+      }
       await page.getByTestId(`vue-orbit-preferences-header-theme-${theme}`).click()
       await expect(page.locator('html')).toHaveClass(theme === 'dark' ? /dark/ : /^(?!.*\bdark\b)/)
       backgrounds.push(
@@ -136,6 +158,12 @@ for (const viewport of [
     expect(footerBackgrounds[0]).not.toBe(footerBackgrounds[1])
     for (const language of ['en', 'es', 'pt-br']) {
       await page.getByTestId('vue-orbit-preferences-header-language-trigger').click()
+      await expect(page.getByTestId('vue-orbit-preferences-header-language-menu')).toHaveCount(1)
+      for (const option of ['en', 'es', 'pt-br']) {
+        await expect(
+          page.getByTestId(`vue-orbit-preferences-header-language-${option}`),
+        ).toHaveCount(1)
+      }
       await page.getByTestId(`vue-orbit-preferences-header-language-${language}`).click()
       await expect(page.getByTestId('vue-orbit-preferences-header-language-menu')).toHaveCount(0)
       await expect(page.getByTestId('vue-orbit-footer')).not.toContainText('Eduardo R. Cunha')
@@ -229,6 +257,10 @@ for (const width of [390, 1440]) {
       await page.setViewportSize({ width, height: 900 })
       await page.addInitScript((mode) => localStorage.setItem('theme.mode', mode), theme)
       await page.goto('/')
+      await expect(page.getByTestId('vue-orbit-navigation-menubar')).toHaveCSS(
+        'border-top-width',
+        '0px',
+      )
       const home = page.getByTestId('vue-orbit-navigation-home')
       const about = page.getByTestId('vue-orbit-navigation-about')
       await home.focus()

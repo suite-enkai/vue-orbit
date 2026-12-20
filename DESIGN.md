@@ -7,11 +7,10 @@ paralela de Button, Input, Badge, Select ou Alert.
 
 ## Padronização aplicada
 
-- Cabeçalho e navegação usam superfícies semânticas e Button com `as-child`
-  para manter links reais, URL, teclado e `aria-current`. Foram removidos fundos
-  zinc fixos, sombras compostas e estilos próprios de cada link.
-- Preferências, Terminal, chamada do rodapé e ações iniciais usam os tamanhos e variantes
-  compartilhados, sem substituir borda, raio, altura ou cores dos botões.
+- Cabeçalho e navegação usam Button com `as-child` para manter links reais, URL,
+  teclado e `aria-current`.
+- Preferências fora do cabeçalho, Terminal, chamada do rodapé e ações iniciais
+  usam os tamanhos e variantes compartilhados.
 - Games e Cinema acompanham claro/escuro e a paleta do aplicativo. Seus controles
   usam Button; pesquisa usa Input. Capas e cartazes mantêm suas cores originais.
 - A sessão do Cinema usa Select com lista teleportada, opções identificadas,
@@ -25,6 +24,10 @@ paralela de Button, Input, Badge, Select ou Alert.
 
 ## Exceções funcionais preservadas
 
+- O cabeçalho restaura a cápsula da versão anterior, com superfície translúcida,
+  sombras e indicador arredondado da rota ativa. Marca, links e preferências
+  embutidas ajustam o espaçamento e o raio para compor a mesma barra. Em telas
+  estreitas, os links ocupam uma segunda linha dentro do cabeçalho.
 - Cartões clicáveis com imagens e descrições usam Button com altura automática,
   conteúdo em coluna, padding zero na imagem e alinhamento à esquerda. Cards de
   plataforma e preço usam altura automática para conteúdo em mais de uma linha.

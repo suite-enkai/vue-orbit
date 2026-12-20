@@ -49,9 +49,14 @@ watch([() => route.fullPath, locale], updateTitle, { immediate: true })
       <header class="sticky top-0 z-40 pt-4 pb-2">
         <div
           data-testid="vue-orbit-navigation-bar"
-          class="mx-auto grid w-full max-w-6xl grid-cols-[1fr_auto] items-center gap-3 rounded-2xl border bg-background p-2 shadow-sm lg:grid-cols-[1fr_auto_1fr]"
+          class="mx-auto grid w-full max-w-6xl grid-cols-[1fr_auto] items-center gap-x-3 gap-y-3 rounded-[1.75rem] border border-zinc-200/80 bg-zinc-100/95 p-2 shadow-[0_8px_28px_#00000008,inset_0_1px_0_#ffffff] backdrop-blur-xl lg:grid-cols-[1fr_auto_1fr] lg:gap-x-5 lg:rounded-full dark:border-white/10 dark:bg-[#111113]/95 dark:shadow-[0_8px_28px_#00000040,inset_0_1px_0_#ffffff0a]"
         >
-          <Button as-child variant="ghost" size="lg" class="w-fit">
+          <Button
+            as-child
+            variant="ghost"
+            size="lg"
+            class="h-11 w-fit gap-2.5 rounded-full px-2.5 font-semibold tracking-tight lg:px-4"
+          >
             <RouterLink data-testid="vue-orbit-navigation-brand" to="/">
               <img src="@/assets/logo.svg" alt="" class="size-7 dark:invert" />
               Vue Orbit
@@ -60,12 +65,12 @@ watch([() => route.fullPath, locale], updateTitle, { immediate: true })
 
           <AppMenubar
             embedded
-            class="col-span-2 row-start-2 w-full justify-self-center border-t pt-2 sm:w-auto sm:border-0 sm:pt-0 lg:col-span-1 lg:col-start-2 lg:row-start-1"
+            class="col-span-2 row-start-2 w-full justify-self-center pt-2 sm:w-auto sm:pt-0 lg:col-span-1 lg:col-start-2 lg:row-start-1"
           />
           <AppPreferences
             embedded
             test-scope="header"
-            class="col-start-2 row-start-1 justify-self-end lg:col-start-3 lg:border-l lg:pl-3"
+            class="col-start-2 row-start-1 justify-self-end lg:col-start-3 lg:pl-3"
           />
         </div>
       </header>

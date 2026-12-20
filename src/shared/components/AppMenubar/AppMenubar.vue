@@ -34,8 +34,8 @@ defineProps<{ embedded?: boolean }>()
   <nav
     data-testid="vue-orbit-navigation-menubar"
     :aria-label="t('nav.primary')"
-    class="grid min-w-0 grid-cols-3 items-center gap-1 rounded-2xl sm:inline-flex"
-    :class="embedded ? 'p-0' : 'border bg-background p-1 shadow-sm'"
+    class="grid min-w-0 grid-cols-3 items-center gap-1 sm:inline-flex"
+    :class="embedded ? 'p-0' : 'rounded-2xl border bg-background p-1 shadow-sm'"
   >
     <RouterLink
       v-for="item in items"
@@ -47,8 +47,11 @@ defineProps<{ embedded?: boolean }>()
       <Button
         as-child
         size="sm"
-        :variant="isExactActive ? 'secondary' : 'ghost'"
-        class="w-full sm:w-auto"
+        variant="ghost"
+        class="group h-11 w-full gap-2 rounded-full px-2 text-xs hover:bg-white/70 sm:h-12 sm:w-auto sm:px-4 sm:text-sm dark:hover:bg-white/5 motion-reduce:transition-none"
+        :class="
+          isExactActive ? 'text-zinc-950 dark:text-zinc-50' : 'text-zinc-600 dark:text-zinc-400'
+        "
       >
         <a
           :href="href"
@@ -66,9 +69,18 @@ defineProps<{ embedded?: boolean }>()
               reducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 35 }
             "
             aria-hidden="true"
-            class="pointer-events-none absolute inset-0 -z-10 rounded-2xl bg-secondary"
+            class="pointer-events-none absolute inset-0 -z-10 rounded-full bg-white shadow-[0_2px_6px_#0000000d,inset_0_1px_0_#ffffff] dark:bg-[#303033] dark:shadow-[0_3px_8px_#00000040,inset_0_1px_0_#ffffff14]"
           />
-          <HugeiconsIcon :icon="item.icon" class="hidden size-4 sm:block" aria-hidden="true" />
+          <HugeiconsIcon
+            :icon="item.icon"
+            class="hidden size-5 sm:block"
+            :class="
+              isExactActive
+                ? 'text-primary'
+                : 'text-zinc-400 group-hover:text-zinc-600 dark:text-zinc-500 dark:group-hover:text-zinc-300'
+            "
+            aria-hidden="true"
+          />
           {{ t(`nav.${item.id}`) }}
         </a>
       </Button>
