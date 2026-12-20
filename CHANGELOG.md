@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.3](https://github.com/suite-enkai/vue-orbit/compare/v0.0.2...v0.0.3) (2026-12-20)
+
+
+### Correções
+
+* **ui:** restore the previous navigation bar design ([b86bae4](https://github.com/suite-enkai/vue-orbit/commit/b86bae470389eed23dbb3f05d663d3bb446cdd34))
+
 ## [0.0.2](https://github.com/suite-enkai/vue-orbit/compare/v0.0.1...v0.0.2) (2026-12-20)
 
 ### Novidades
