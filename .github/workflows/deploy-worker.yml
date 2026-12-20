@@ -67,6 +67,9 @@ jobs:
           }
           JS
 
+      - name: Format generated changelog
+        run: vp fmt CHANGELOG.md
+
       - name: Check formatting, lint and types
         run: vp check
 
