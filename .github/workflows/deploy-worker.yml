@@ -74,6 +74,8 @@ jobs:
         run: vp check
 
       - name: Run unit tests with coverage
+        env:
+          VITE_API_URL: /api
         run: vp test --run --coverage
 
       - name: Build production assets
