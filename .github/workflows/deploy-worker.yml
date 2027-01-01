@@ -7,15 +7,16 @@ on:
         description: 'Published release tag, for example v0.0.2'
         required: true
         type: string
-    secrets:
-      CLOUDFLARE_API_TOKEN:
-        required: true
   workflow_dispatch:
     inputs:
       tag:
         description: 'Release tag to deploy, for example v0.0.2'
         required: true
         type: string
+      dry_run:
+        description: 'Validate the release and Doppler credentials without deploying'
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -84,16 +85,24 @@ jobs:
       - name: Validate Worker deployment
         run: vp run deploy:check
 
+      - name: Fetch production secrets from Doppler
+        id: doppler
+        uses: dopplerhq/secrets-fetch-action@b2b4eeeab4991d60546bcba16f46a189eda9e764 # v2.0.1
+        with:
+          doppler-token: ${{ secrets.DOPPLER_TOKEN }}
+          doppler-project: suite-enkai-ci-vue-orbit
+          doppler-config: prd
       - name: Check deployment credentials
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ steps.doppler.outputs.CLOUDFLARE_API_TOKEN }}
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
-            echo '::error::Configure the CLOUDFLARE_API_TOKEN GitHub Actions secret.'
+            echo '::error::Configure CLOUDFLARE_API_TOKEN in Doppler production.'
             exit 1
           fi
 
       - name: Deploy released assets
+        if: inputs.dry_run != true
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ steps.doppler.outputs.CLOUDFLARE_API_TOKEN }}
         run: vp run deploy:worker
