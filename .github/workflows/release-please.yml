@@ -37,5 +37,3 @@ jobs:
     uses: ./.github/workflows/deploy-worker.yml
     with:
       tag: ${{ needs.release-please.outputs.tag_name }}
-    secrets:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
