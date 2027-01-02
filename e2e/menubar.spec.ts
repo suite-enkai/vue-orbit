@@ -24,13 +24,15 @@ for (const viewport of [
     await expect(home).toHaveCSS('height', viewport.name === 'desktop' ? '48px' : '44px')
     const indicator = home.getByTestId('vue-orbit-navigation-indicator-home')
     await expect(indicator).toBeVisible()
-    await expect(indicator).toHaveCSS(
-      'border-top-left-radius',
-      await home.evaluate(
-        (element) =>
-          element.ownerDocument.defaultView!.getComputedStyle(element).borderTopLeftRadius,
-      ),
-    )
+    await expect
+      .poll(() =>
+        indicator.evaluate((element) => {
+          const { borderTopLeftRadius } =
+            element.ownerDocument.defaultView!.getComputedStyle(element)
+          return Number.parseFloat(borderTopLeftRadius) >= element.clientHeight / 2
+        }),
+      )
+      .toBe(true)
     expect(
       await bar.evaluate((element) => {
         const { borderTopLeftRadius } = element.ownerDocument.defaultView!.getComputedStyle(element)
